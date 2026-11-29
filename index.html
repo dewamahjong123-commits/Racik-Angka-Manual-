@@ -1,0 +1,2531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Racik Angka Manual — Trisula Matrix Command Center</title>
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --bg-card: #0e1626;
+      --bg-input: #09101d;
+      --border: #1e2d45;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --cyan: #06b6d4;
+      --purple: #a855f7;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --danger: #ef4444;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      padding: 12px;
+      padding-bottom: 68px;
+      line-height: 1.45;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-title {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .header-title h1 {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: #ffffff;
+      overflow-wrap: anywhere;
+    }
+
+    .header-title p {
+      font-size: 0.75rem;
+      color: #a7f3d0;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .card-header-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      overflow-wrap: anywhere;
+    }
+
+    .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-purple {
+      background: rgba(168, 85, 247, 0.16);
+      color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    textarea, input[type="text"], select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.88rem;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 600;
+    }
+
+    textarea:focus, input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--emerald);
+    }
+
+    textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-2 > div {
+      min-width: 0;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .master-bar {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+
+    .master-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mode-pill-group {
+      display: inline-flex;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .mode-pill {
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .mode-pill.active {
+      background-color: var(--emerald);
+      color: #042f2e;
+    }
+
+    .master-combo-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: var(--bg-card);
+      border: 1px dashed rgba(168, 85, 247, 0.5);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
+    .master-combo-info {
+      font-size: 0.75rem;
+      color: #e9d5ff;
+      font-weight: 600;
+      flex: 1 1 180px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .collapsible-body.hidden {
+      display: none;
+    }
+
+    .master-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .master-item {
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      border-radius: 8px;
+      padding: 9px 10px;
+      min-width: 0;
+    }
+
+    .master-item.selected {
+      border-color: var(--emerald);
+    }
+
+    .master-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .master-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .master-preview {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .master-item-btns, .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .ai-status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: var(--bg-input);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e9d5ff;
+    }
+
+    .dominant-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(14, 22, 38, 0.98) 65%);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .dominant-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .dominant-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--emerald);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .dominant-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: rgba(9, 16, 29, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+
+    .dominant-digits {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 1px;
+      overflow-wrap: anywhere;
+    }
+
+    .dominant-reason {
+      font-size: 0.73rem;
+      color: #e5e7eb;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .sub-rec-box {
+      background-color: var(--bg-input);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sub-rec-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .rec-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .rec-metric-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .rec-metric-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+
+    .rec-metric-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .rec-metric-val {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+      overflow-wrap: anywhere;
+    }
+
+    .rec-metric-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .window-preview {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.76rem;
+      color: var(--cyan);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .ai-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-top: 10px;
+      padding-right: 2px;
+    }
+
+    .ai-rank-card {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ai-rank-card.top-pick {
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+
+    .ai-rank-main {
+      min-width: 0;
+      flex: 1 1 190px;
+    }
+
+    .ai-code-line {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .ai-meta-line {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .ai-rank-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: transform 0.14s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      max-width: 100%;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sm {
+      padding: 5px 8px;
+      font-size: 0.72rem;
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: #042f2e;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #1f1300;
+    }
+
+    .btn-blue {
+      background-color: var(--blue-soft);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--blue);
+    }
+
+    .btn-purple {
+      background-color: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-danger {
+      background-color: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .toggle-bb {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .toggle-bb.active {
+      background-color: rgba(16, 185, 129, 0.2);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .chip.active {
+      background-color: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .gen-btn {
+      flex-direction: column;
+      padding: 12px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      border: 2px solid transparent;
+      opacity: 0.82;
+    }
+
+    .gen-btn .bolt {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .gen-4d {
+      background: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+      box-shadow: 0 4px 14px rgba(6, 182, 212, 0.22);
+    }
+
+    .gen-3d {
+      background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.22);
+    }
+
+    .gen-2d {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.22);
+    }
+
+    .gen-btn.active {
+      opacity: 1;
+      border-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .summary-box {
+      background: linear-gradient(180deg, rgba(14, 26, 46, 0.95) 0%, rgba(9, 17, 32, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+
+    .summary-main {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .summary-main span {
+      color: var(--cyan);
+    }
+
+    .summary-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e5e7eb;
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .summary-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .scroll-tampungan {
+      background-color: var(--bg-input);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 410px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-width: 0;
+    }
+
+    .tampungan-section-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      overflow-wrap: anywhere;
+    }
+
+    .title-besar {
+      color: var(--gold);
+    }
+
+    .title-kecil {
+      color: var(--blue);
+    }
+
+    .tampungan-block {
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+
+    .tampungan-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-group-card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(30, 45, 69, 0.95);
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+      min-width: 0;
+    }
+
+    .sub-group-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .sub-group-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      min-width: 0;
+    }
+
+    .sub-group-top > span:first-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .sub-count {
+      color: var(--emerald);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sub-lines {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.81rem;
+      color: #f8fafc;
+      line-height: 1.48;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .bottom-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .bottom-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .copy-murni-btn {
+      background-color: #162238;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .copy-dropdown-box {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      background-color: #091526;
+      border: 1px solid var(--cyan);
+      border-radius: 10px;
+      padding: 4px 6px;
+      min-width: 0;
+    }
+
+    .copy-dropdown-box select {
+      border: none;
+      background: transparent;
+      padding: 6px 4px;
+      font-size: 0.75rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-weight: 800;
+      color: var(--gold);
+      flex: 1 1 auto;
+      min-width: 0;
+      text-overflow: ellipsis;
+    }
+
+    .copy-dropdown-box button {
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .empty-msg {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.76rem;
+      overflow-wrap: anywhere;
+    }
+
+    .manager-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background-color: var(--emerald);
+      color: #042f2e;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      max-width: calc(100vw - 24px);
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-title">
+        <h1>TRISULA MATRIX — RACIK MANUAL</h1>
+        <p>Master A & B (+44*47*74*77) • AI Tunggal, KOP, AS & BBFS 10 Draw • 2D / 3D / 4D</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-gold" onclick="loadSample()">Contoh 2db</button>
+        <button type="button" class="btn-gold" onclick="loadSample3D()">Contoh 3D → 4D</button>
+        <button type="button" class="btn-danger" onclick="resetAll()">Reset</button>
+      </div>
+    </div>
+
+    <!-- PANEL 1: DATABASE LINE MASTER & INPUT DASAR -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">1. Database Line Master & Input Dasar</div>
+        <div class="card-header-right">
+          <span class="badge" id="rawCountBadge">0 Line (0×2D • 0×3D)</span>
+          <button type="button" id="toggleDbBtn" class="btn-outline btn-sm" onclick="toggleMasterPanel()">Sembunyikan DB</button>
+        </div>
+      </div>
+
+      <div class="master-bar">
+        <div class="master-combo-bar">
+          <span class="master-combo-info" id="comboInfoText">Master A & B (+44*47*74*77): siap dimuat</span>
+          <button type="button" class="btn-purple btn-sm" onclick="useMasterAB()">Gunakan Master A & B</button>
+        </div>
+
+        <div id="masterCollapsibleBody" class="collapsible-body">
+          <div class="master-top-row">
+            <span class="badge badge-blue">DATABASE LINE MASTER 2DB</span>
+            <div class="mode-pill-group">
+              <button type="button" id="pillReplace" class="mode-pill active" onclick="setApplyMode('replace')">Timpa Input</button>
+              <button type="button" id="pillAppend" class="mode-pill" onclick="setApplyMode('append')">Gabung (+)</button>
+            </div>
+          </div>
+
+          <div id="masterListContainer" class="master-option-list"></div>
+
+          <div class="manager-box">
+            <label for="newMasterName">Tambah / Simpan Preset Line Master Baru</label>
+            <div class="grid-2">
+              <input type="text" id="newMasterName" placeholder="Nama Preset (contoh: Master C)" />
+              <input type="text" id="newMasterLines" placeholder="Isi Line 2db (contoh: 01*02*12*21)" />
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-emerald btn-sm" onclick="saveNewMasterPreset()">+ Simpan Preset</button>
+              <button type="button" class="btn-outline btn-sm" onclick="restoreDefaultMasters()">Pulihkan Master A & B</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <label for="rawInput">Input Line Dasar Manual (2db atau 3D — pemisah bebas: *, koma, spasi, baris baru)</label>
+      <textarea id="rawInput" placeholder="Pilih Master A / Master B / Master A & B di atas atau ketik manual (contoh: 11*14*16*17*19*52*63*74*85)" oninput="processAll()"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn-outline" onclick="formatRawInput()">Rapikan (*)</button>
+        <button type="button" id="bbToggleBtn" class="toggle-bb" onclick="toggleBB()">BB: OFF</button>
+        <button type="button" class="btn-outline" onclick="clearInput('rawInput')">Hapus Line</button>
+      </div>
+    </div>
+
+    <!-- PANEL 1B: PENCARI VARIAN AI 4 DIGIT (10 PUTARAN / KALIBRASI TIAP 5 PUTARAN) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">1B. Pencari AI Tunggal, KOP, AS & BBFS (10 Draw • Tiap 5 Draw)</div>
+        <div class="card-header-right">
+          <span class="badge badge-blue" id="activeMarketBadge">Pasaran: HK</span>
+          <span class="badge badge-purple" id="aiCycleBadge">Siklus 0/5</span>
+          <button type="button" id="toggleAiBtn" class="btn-outline btn-sm" onclick="toggleAiPanel()">Sembunyikan AI</button>
+        </div>
+      </div>
+
+      <div id="aiCollapsibleBody" class="collapsible-body">
+        <div class="ai-status-strip">
+          <span id="aiCalibrationStatus">Basis: Rolling 10 Putaran • Kalibrasi ulang setiap 5 putaran</span>
+          <span class="badge badge-gold" id="aiWindowCountBadge">0/10 Draw Aktif</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 8px;">
+          <div>
+            <label for="marketSelect">Pilih Pasaran (Data Result Tersimpan per Pasaran)</label>
+            <select id="marketSelect" onchange="handleMarketChange()">
+              <option value="HK">HK</option>
+              <option value="SID">SID</option>
+              <option value="SGP">SGP</option>
+              <option value="ORG1">ORG1</option>
+              <option value="ORG2">ORG2</option>
+              <option value="ORG3">ORG3</option>
+              <option value="ORG4">ORG4</option>
+              <option value="MC13">MC13</option>
+              <option value="MC16">MC16</option>
+              <option value="MC19">MC19</option>
+              <option value="MC22">MC22</option>
+              <option value="MC23">MC23</option>
+              <option value="MC00">MC00</option>
+            </select>
+          </div>
+          <div>
+            <label for="aiFilterCategory">Fokus Pola Varian AI 4 Digit</label>
+            <select id="aiFilterCategory" onchange="runAiBacktest10()">
+              <option value="ALL">Semua Pola (210 Kombinasi 4D)</option>
+              <option value="ODD_HEAVY">Dominan Ganjil (≥ 3 Gj)</option>
+              <option value="EVEN_HEAVY">Dominan Genap (≥ 3 Gn)</option>
+              <option value="BALANCED">Seimbang (2 Gj + 2 Gn)</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="resultHistoryInput">Catatan / Data Result Putaran (otomatis memakai 10 putaran akhir; pisahkan spasi, koma, * atau baris baru)</label>
+        <textarea id="resultHistoryInput" placeholder="Contoh: 7507 5078 9432 8145 2081 9761 7617 8214 9007 5091" oninput="handleResultHistoryChange()"></textarea>
+
+        <div class="grid-2" style="margin-top: 8px;">
+          <div>
+            <label for="quickNextResultInput">Tambah 1 Result Baru (+1 Draw & Geser Window)</label>
+            <input type="text" id="quickNextResultInput" placeholder="Contoh: 6395" onkeydown="if(event.key==='Enter'){appendNextResult();}" />
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <div class="btn-row" style="margin-top: 0;">
+              <button type="button" class="btn-emerald" style="flex: 1 1 auto;" onclick="saveResultDataManual()">💾 Simpan Data Result</button>
+              <button type="button" class="btn-blue" onclick="appendNextResult()">+ Tambah Result</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-gold btn-sm" onclick="loadSample10Results()">Contoh 10 Draw</button>
+          <button type="button" class="btn-outline btn-sm" onclick="clearNotesInput()">Kosongkan Catatan</button>
+          <button type="button" class="btn-danger btn-sm" onclick="clearResultHistory()">Hapus Result Pasaran Ini</button>
+        </div>
+
+        <div class="window-preview" id="rollingWindowPreview">Jendela 10 Putaran Terakhir: (kosong)</div>
+
+        <!-- REKOMENDASI AI TUNGGAL (1 DIGIT DARI AI DOMINAN 4 DIGIT) -->
+        <div class="dominant-box" id="dominantAiBox">
+          <div class="dominant-header">
+            <span class="dominant-title">🏆 AI Tunggal (1 Digit dari AI Dominan 4D)</span>
+            <span class="badge" id="dominantFreqBadge">AI Dominan 4D: -</span>
+          </div>
+          <div class="empty-msg" id="dominantEmptyMsg">Masukkan data result untuk menentukan 1 digit AI Tunggal dari AI Dominan 4 digit.</div>
+          <div id="dominantContent" style="display: none;">
+            <div class="dominant-hero">
+              <div>
+                <div class="dominant-digits" id="dominantCodeText">-</div>
+                <div class="dominant-reason" id="dominantReasonText">-</div>
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="btn-emerald btn-sm" id="applyDominantBtn">Pakai 1 Digit</button>
+                <button type="button" class="btn-outline btn-sm" id="copyDominantBtn">Salin</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-BAGIAN: REKOMENDASI AI KOP (2-3 DIGIT), AI AS (1-2 DIGIT), BBFS, TARUNG, CB/CJ & BESAR-KECIL / GANJIL-GENAP -->
+        <div class="sub-rec-box" id="bbfsTarungColokBox">
+          <div class="sub-rec-title">🎯 Rekomendasi AI KOP (2–3D), AI AS (1–2D), BBFS, Tarung, CB/CJ & Besar-Kecil / Ganjil-Genap (10 Draw)</div>
+          <div class="empty-msg" id="subRecEmptyMsg">Data result 10 putaran belum tersedia untuk menghitung rekomendasi lanjutan.</div>
+          <div class="rec-metric-grid" id="subRecGrid" style="display: none;">
+            <div class="rec-metric-card">
+              <div class="rec-metric-label">Rekomendasi AI KOP (2–3 Digit)</div>
+              <div class="rec-metric-val" id="recKop3Text">-</div>
+              <div class="rec-metric-sub" id="recKop2Text">Inti 2 Digit: -</div>
+              <div class="btn-row">
+                <button type="button" class="btn-emerald btn-sm" id="applyKop3Btn">Pakai KOP (3D)</button>
+                <button type="button" class="btn-blue btn-sm" id="applyKop2Btn">Pakai KOP (2D)</button>
+                <button type="button" class="btn-outline btn-sm" id="copyKopBtn">Salin</button>
+              </div>
+            </div>
+
+            <div class="rec-metric-card">
+              <div class="rec-metric-label">Rekomendasi AI AS (1–2 Digit)</div>
+              <div class="rec-metric-val" id="recAs2Text">-</div>
+              <div class="rec-metric-sub" id="recAs1Text">Utama 1 Digit: -</div>
+              <div class="btn-row">
+                <button type="button" class="btn-emerald btn-sm" id="applyAs2Btn">Pakai AS (2D)</button>
+                <button type="button" class="btn-blue btn-sm" id="applyAs1Btn">Pakai AS (1D)</button>
+                <button type="button" class="btn-outline btn-sm" id="copyAsBtn">Salin</button>
+              </div>
+            </div>
+
+            <div class="rec-metric-card">
+              <div class="rec-metric-label">Rekomendasi BBFS (7 Digit & 6 Digit)</div>
+              <div class="rec-metric-val" id="recBbfs7Text">-</div>
+              <div class="rec-metric-sub" id="recBbfs6Text">6 Digit: -</div>
+              <div class="btn-row">
+                <button type="button" class="btn-emerald btn-sm" id="applyBbfs7Btn">Pakai 7D ke AI Wajib</button>
+                <button type="button" class="btn-outline btn-sm" id="copyBbfs7Btn">Salin BBFS</button>
+              </div>
+            </div>
+
+            <div class="rec-metric-card">
+              <div class="rec-metric-label">Angka Tarung (Kubu Kepala vs Ekor)</div>
+              <div class="rec-metric-val" id="recTarungText">-</div>
+              <div class="rec-metric-sub" id="recTarungDetailText">-</div>
+              <div class="btn-row">
+                <button type="button" class="btn-outline btn-sm" id="copyTarungBtn">Salin Tarung</button>
+              </div>
+            </div>
+
+            <div class="rec-metric-card">
+              <div class="rec-metric-label">Colok Bebas (CB) & Colok Jitu (CJ)</div>
+              <div class="rec-metric-val" id="recCbCjText">-</div>
+              <div class="rec-metric-sub" id="recCbCjDetailText">-</div>
+              <div class="btn-row">
+                <button type="button" class="btn-outline btn-sm" id="copyCbBtn">Salin CB</button>
+                <button type="button" class="btn-outline btn-sm" id="copyCjBtn">Salin CJ</button>
+              </div>
+            </div>
+
+            <div class="rec-metric-card">
+              <div class="rec-metric-label">Rekomendasi Besar/Kecil & Ganjil/Genap</div>
+              <div class="rec-metric-val" id="recSizeParityText">-</div>
+              <div class="rec-metric-sub" id="recSizeParityDetailText">-</div>
+              <div class="btn-row">
+                <button type="button" class="btn-blue btn-sm" id="applySizeRecBtn">Terapkan Zona</button>
+                <button type="button" class="btn-purple btn-sm" id="applyParityRecBtn">Terapkan Gj/Gn</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-rank-list" id="aiRankListContainer">
+          <div class="empty-msg">Masukkan minimal 1 result (ideal 10 putaran) untuk melihat peringkat varian AI 4 digit.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: PEMANGKAS & KOP / AS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">2. Pemangkas Mandiri & Penyusun KOP / AS</div>
+        <span class="badge badge-gold" id="filteredCountBadge">0 Lolos (0×2D • 0×3D)</span>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="aiWajibInput">Angka Ikut / AI Wajib (min. 1 digit)</label>
+          <input type="text" id="aiWajibInput" placeholder="Contoh: 147" oninput="processAll()" />
+        </div>
+        <div>
+          <label for="angkaMatiInput">Angka Mati / Buang</label>
+          <input type="text" id="angkaMatiInput" placeholder="Contoh: 05" oninput="processAll()" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div>
+          <label for="kepalaWajibInput">Kepala Wajib (ke-2 dari belakang)</label>
+          <input type="text" id="kepalaWajibInput" placeholder="Contoh: 146" oninput="processAll()" />
+        </div>
+        <div>
+          <label for="ekorWajibInput">Ekor Wajib (paling belakang)</label>
+          <input type="text" id="ekorWajibInput" placeholder="Contoh: 479" oninput="processAll()" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div>
+          <label for="jumlahInput">Jumlah / Biji 2D (0–9)</label>
+          <input type="text" id="jumlahInput" placeholder="Contoh: 258" oninput="processAll()" />
+        </div>
+        <div>
+          <label for="jumlahMode">Mode Jumlah / Biji</label>
+          <select id="jumlahMode" onchange="processAll()">
+            <option value="keep">Ambil Jumlah Ini Saja</option>
+            <option value="drop">Buang Jumlah Ini</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top: 10px;">
+        <label>Filter Pola Cepat (klik untuk aktif/nonaktif)</label>
+        <div class="chip-group">
+          <button type="button" class="chip" data-filter="noTwin" onclick="toggleChip(this)">Buang Twin 2D</button>
+          <button type="button" class="chip" data-filter="onlyTwin" onclick="toggleChip(this)">Khusus Twin 2D</button>
+          <button type="button" class="chip" data-filter="ekorGanjil" onclick="toggleChip(this)">Ekor Ganjil</button>
+          <button type="button" class="chip" data-filter="ekorGenap" onclick="toggleChip(this)">Ekor Genap</button>
+          <button type="button" class="chip" data-filter="kepalaGanjil" onclick="toggleChip(this)">Kepala Ganjil</button>
+          <button type="button" class="chip" data-filter="kepalaGenap" onclick="toggleChip(this)">Kepala Genap</button>
+          <button type="button" class="chip" data-filter="besar" onclick="toggleChip(this)">2D Besar (50–99)</button>
+          <button type="button" class="chip" data-filter="kecil" onclick="toggleChip(this)">2D Kecil (00–49)</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);">
+        <div>
+          <label for="kopInput">Digit KOP (untuk 2D → 3D)</label>
+          <input type="text" id="kopInput" placeholder="Contoh: 23" oninput="processAll()" />
+        </div>
+        <div>
+          <label for="asInput">Digit AS (untuk 3D → 4D)</label>
+          <input type="text" id="asInput" placeholder="Contoh: 4" oninput="processAll()" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-outline" onclick="resetFilters()">Reset Pemangkas</button>
+      </div>
+    </div>
+
+    <!-- PANEL 3: GENERATE 4D / 3D / 2D + TAMPUNGAN SCROLL + COPY -->
+    <div class="card">
+      <div class="gen-grid">
+        <button type="button" id="genBtn4D" class="gen-btn gen-4d" onclick="selectGenerateTier('4D')">
+          <span class="bolt">⚡</span>
+          <span>GENERATE 4D</span>
+        </button>
+        <button type="button" id="genBtn3D" class="gen-btn gen-3d" onclick="selectGenerateTier('3D')">
+          <span class="bolt">⚡</span>
+          <span>GENERATE 3D</span>
+        </button>
+        <button type="button" id="genBtn2D" class="gen-btn gen-2d active" onclick="selectGenerateTier('2D')">
+          <span class="bolt">⚡</span>
+          <span>GENERATE 2D</span>
+        </button>
+      </div>
+
+      <!-- SUMMARY INFO -->
+      <div class="summary-box" id="summaryBox">
+        <div class="summary-main" id="summaryMainText">⚡ MODE AKTIF: <span>GENERATE 2D</span></div>
+        <div class="summary-sub" id="summaryTotalText">📦 Total Line Lolos: 0 Line</div>
+        <div class="summary-breakdown" id="summaryBreakdownText"></div>
+      </div>
+
+      <!-- ONE SCROLLABLE TAMPUNGAN COLUMN -->
+      <div class="scroll-tampungan" id="scrollTampungan"></div>
+
+      <!-- BOTTOM COPY CONTROLS -->
+      <div class="bottom-actions">
+        <button type="button" class="copy-murni-btn" onclick="copyActiveMurni()">📲 COPY LINE MURNI</button>
+        <div class="copy-dropdown-box">
+          <select id="bottomGroupSelect" title="Pilih kelompok untuk disalin"></select>
+          <button type="button" class="btn-gold" onclick="copyFromBottomDropdown()">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Tersalin ke clipboard!</div>
+
+  <script>
+    const STORAGE_KEY = "trisula_racik_master_2db_v2";
+    const LEGACY_STORAGE_KEY = "trisula_racik_master_2db_v1";
+    const ACTIVE_KEY = "trisula_racik_active_master_v2";
+    const DB_HIDDEN_KEY = "trisula_racik_db_hidden_v1";
+    const AI_HIDDEN_KEY = "trisula_racik_ai_hidden_v1";
+    const RESULTS_BY_MARKET_KEY = "trisula_racik_results_by_market_v1";
+    const ACTIVE_MARKET_KEY = "trisula_racik_active_market_v1";
+    const LEGACY_RESULTS_KEY = "trisula_racik_results_10d_v1";
+    const EXTRA_AB_LINES = "44*47*74*77";
+
+    const MARKETS = [
+      "HK", "SID", "SGP",
+      "ORG1", "ORG2", "ORG3", "ORG4",
+      "MC13", "MC16", "MC19", "MC22", "MC23", "MC00"
+    ];
+
+    const DEFAULT_MASTERS = [
+      {
+        id: "master-a",
+        name: "Master A",
+        lines: "12*15*21*26*29*51*56*59*62*65*92*95*00*02*03*04*05*07*08*20*23*28*30*32*35*40*50*53*58*70*80*82*85*13*18*31*36*39*63*68*81*86*89*93*98"
+      },
+      {
+        id: "master-b",
+        name: "Master B",
+        lines: "11*14*16*17*19*22*24*25*27*41*42*45*46*49*52*54*55*57*61*64*66*67*69*71*72*75*76*79*91*94*96*97*99*33*34*37*38*43*48*73*78*83*84*87*88"
+      }
+    ];
+
+    const SUB_ITEMS_ORDER = [
+      { key: "KG_EG", title: "1. Gj + Gn", shortLabel: "1. Gj + Gn" },
+      { key: "KG_EKG", title: "2. Gj + Gj", shortLabel: "2. Gj + Gj" },
+      { key: "KGN_EG", title: "3. Gn + Gn", shortLabel: "3. Gn + Gn" },
+      { key: "KGN_EKG", title: "4. Gn + Gj", shortLabel: "4. Gn + Gj" }
+    ];
+
+    const ALL_4D_SETS = (() => {
+      const digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+      const list = [];
+      for (let i = 0; i < digits.length; i++) {
+        for (let j = i + 1; j < digits.length; j++) {
+          for (let k = j + 1; k < digits.length; k++) {
+            for (let l = k + 1; l < digits.length; l++) {
+              const setDigits = [digits[i], digits[j], digits[k], digits[l]];
+              const oddCount = setDigits.filter(d => parseInt(d, 10) % 2 !== 0).length;
+              const evenCount = 4 - oddCount;
+              list.push({
+                code: setDigits.join(""),
+                digits: setDigits,
+                oddCount,
+                evenCount
+              });
+            }
+          }
+        }
+      }
+      return list;
+    })();
+
+    const resultGroupsStore = {
+      "2D": {},
+      "3D": {},
+      "4D": {}
+    };
+
+    let activeTier = "2D";
+    let isMasterPanelHidden = false;
+    let isAiPanelHidden = false;
+    let activeMarket = "HK";
+    let marketResultsStore = {};
+    let masters = [];
+    let selectedMasterId = "master-ab";
+    let applyMode = "replace";
+    let isBB = false;
+    const activeChips = new Set();
+
+    function applyMasterPanelState() {
+      const bodyEl = document.getElementById("masterCollapsibleBody");
+      const btnEl = document.getElementById("toggleDbBtn");
+      if (bodyEl) bodyEl.classList.toggle("hidden", isMasterPanelHidden);
+      if (btnEl) btnEl.textContent = isMasterPanelHidden ? "Tampilkan DB" : "Sembunyikan DB";
+    }
+
+    function toggleMasterPanel() {
+      isMasterPanelHidden = !isMasterPanelHidden;
+      try {
+        localStorage.setItem(DB_HIDDEN_KEY, isMasterPanelHidden ? "1" : "0");
+      } catch (e) {}
+      applyMasterPanelState();
+      showToast(isMasterPanelHidden ? "Database Line Master disembunyikan" : "Database Line Master ditampilkan");
+    }
+
+    function applyAiPanelState() {
+      const bodyEl = document.getElementById("aiCollapsibleBody");
+      const btnEl = document.getElementById("toggleAiBtn");
+      if (bodyEl) bodyEl.classList.toggle("hidden", isAiPanelHidden);
+      if (btnEl) btnEl.textContent = isAiPanelHidden ? "Tampilkan AI" : "Sembunyikan AI";
+    }
+
+    function toggleAiPanel() {
+      isAiPanelHidden = !isAiPanelHidden;
+      try {
+        localStorage.setItem(AI_HIDDEN_KEY, isAiPanelHidden ? "1" : "0");
+      } catch (e) {}
+      applyAiPanelState();
+      showToast(isAiPanelHidden ? "Pencari AI 4D disembunyikan" : "Pencari AI 4D ditampilkan");
+    }
+
+    function parseResultTokens(raw) {
+      const matches = (raw || "").match(/[0-9]+/g) || [];
+      const cleaned = [];
+      matches.forEach(tok => {
+        if (tok.length >= 2 && tok.length <= 6) {
+          cleaned.push(tok);
+        } else if (tok.length > 6 && tok.length % 4 === 0) {
+          for (let i = 0; i < tok.length; i += 4) cleaned.push(tok.slice(i, i + 4));
+        } else if (tok.length > 6 && tok.length % 2 === 0) {
+          for (let i = 0; i < tok.length; i += 2) cleaned.push(tok.slice(i, i + 2));
+        }
+      });
+      return cleaned;
+    }
+
+    function ensureMarketEntry(market) {
+      if (!marketResultsStore[market]) {
+        marketResultsStore[market] = { rawText: "", loggedCount: 0 };
+      }
+      return marketResultsStore[market];
+    }
+
+    function persistAllMarketResults() {
+      try {
+        localStorage.setItem(RESULTS_BY_MARKET_KEY, JSON.stringify(marketResultsStore));
+        localStorage.setItem(ACTIVE_MARKET_KEY, activeMarket);
+      } catch (e) {}
+    }
+
+    function syncCurrentMarketToUI() {
+      const entry = ensureMarketEntry(activeMarket);
+      document.getElementById("marketSelect").value = activeMarket;
+      document.getElementById("activeMarketBadge").textContent = `Pasaran: ${activeMarket}`;
+      document.getElementById("resultHistoryInput").value = entry.rawText || "";
+      runAiBacktest10();
+    }
+
+    function loadResultsState() {
+      try {
+        isAiPanelHidden = localStorage.getItem(AI_HIDDEN_KEY) === "1";
+        MARKETS.forEach(m => ensureMarketEntry(m));
+
+        const savedMap = localStorage.getItem(RESULTS_BY_MARKET_KEY);
+        if (savedMap) {
+          const parsedMap = JSON.parse(savedMap);
+          if (parsedMap && typeof parsedMap === "object") {
+            MARKETS.forEach(m => {
+              if (parsedMap[m]) {
+                marketResultsStore[m] = {
+                  rawText: parsedMap[m].rawText || "",
+                  loggedCount: typeof parsedMap[m].loggedCount === "number" ? parsedMap[m].loggedCount : 0
+                };
+              }
+            });
+          }
+        } else {
+          const legacyRaw = localStorage.getItem(LEGACY_RESULTS_KEY);
+          if (legacyRaw) {
+            const parsedLegacy = JSON.parse(legacyRaw);
+            marketResultsStore["HK"] = {
+              rawText: parsedLegacy.rawText || "",
+              loggedCount: typeof parsedLegacy.loggedCount === "number" ? parsedLegacy.loggedCount : 0
+            };
+          }
+        }
+
+        const savedMarket = localStorage.getItem(ACTIVE_MARKET_KEY);
+        if (savedMarket && MARKETS.includes(savedMarket)) {
+          activeMarket = savedMarket;
+        }
+      } catch (e) {}
+
+      applyAiPanelState();
+      syncCurrentMarketToUI();
+    }
+
+    function handleMarketChange() {
+      const sel = document.getElementById("marketSelect");
+      activeMarket = MARKETS.includes(sel.value) ? sel.value : "HK";
+      persistAllMarketResults();
+      syncCurrentMarketToUI();
+      showToast(`Pasaran aktif: ${activeMarket}`);
+    }
+
+    function handleResultHistoryChange() {
+      const entry = ensureMarketEntry(activeMarket);
+      const rawText = document.getElementById("resultHistoryInput").value;
+      const tokens = parseResultTokens(rawText);
+      entry.rawText = rawText;
+      if (tokens.length > entry.loggedCount) {
+        entry.loggedCount = tokens.length;
+      }
+      persistAllMarketResults();
+      runAiBacktest10();
+    }
+
+    function saveResultDataManual() {
+      const entry = ensureMarketEntry(activeMarket);
+      const rawText = document.getElementById("resultHistoryInput").value.trim();
+      const tokens = parseResultTokens(rawText);
+      entry.rawText = tokens.join(" ");
+      entry.loggedCount = Math.max(entry.loggedCount, tokens.length);
+      document.getElementById("resultHistoryInput").value = entry.rawText;
+      persistAllMarketResults();
+      runAiBacktest10();
+      showToast(`Data result ${activeMarket} (${tokens.length} data) tersimpan!`);
+    }
+
+    function appendNextResult() {
+      const inputEl = document.getElementById("quickNextResultInput");
+      const nextTokens = parseResultTokens(inputEl.value);
+      if (!nextTokens.length) return showToast("Masukkan angka result baru terlebih dahulu!");
+
+      const entry = ensureMarketEntry(activeMarket);
+      const currentTokens = parseResultTokens(document.getElementById("resultHistoryInput").value);
+      const merged = [...currentTokens, ...nextTokens];
+      entry.loggedCount = Math.max(entry.loggedCount + nextTokens.length, merged.length);
+      entry.rawText = merged.join(" ");
+
+      document.getElementById("resultHistoryInput").value = entry.rawText;
+      inputEl.value = "";
+      persistAllMarketResults();
+      runAiBacktest10();
+
+      const mod5 = entry.loggedCount % 5;
+      if (mod5 === 0) {
+        showToast(`${activeMarket}: Siklus 5 putaran tercapai (${entry.loggedCount} draw)! Tersimpan.`);
+      } else {
+        showToast(`${activeMarket}: Result ditambah & disimpan • Siklus ${mod5}/5`);
+      }
+    }
+
+    function loadSample10Results() {
+      const sample = "7507 5078 9432 8145 2081 9761 7617 8214 9007 5091";
+      const entry = ensureMarketEntry(activeMarket);
+      entry.rawText = sample;
+      entry.loggedCount = 10;
+      document.getElementById("resultHistoryInput").value = sample;
+      persistAllMarketResults();
+      runAiBacktest10();
+      showToast(`Contoh 10 draw dimuat & disimpan ke ${activeMarket}!`);
+    }
+
+    // Mengosongkan kolom input/catatan tanpa menghapus data 10 putaran tersimpan di pasaran
+    function clearNotesInput() {
+      document.getElementById("resultHistoryInput").value = "";
+      document.getElementById("quickNextResultInput").value = "";
+      runAiBacktest10();
+      showToast(`Kolom catatan dikosongkan (data tersimpan ${activeMarket} tetap aman)`);
+    }
+
+    function clearResultHistory() {
+      const entry = ensureMarketEntry(activeMarket);
+      entry.rawText = "";
+      entry.loggedCount = 0;
+      document.getElementById("resultHistoryInput").value = "";
+      persistAllMarketResults();
+      runAiBacktest10();
+      showToast(`Riwayat result ${activeMarket} dihapus`);
+    }
+
+    function renderDominantAiBox(scored, pairs2D, digitFreqMap) {
+      const emptyEl = document.getElementById("dominantEmptyMsg");
+      const contentEl = document.getElementById("dominantContent");
+      const freqBadge = document.getElementById("dominantFreqBadge");
+      const codeText = document.getElementById("dominantCodeText");
+      const reasonText = document.getElementById("dominantReasonText");
+      const applyBtn = document.getElementById("applyDominantBtn");
+      const copyBtn = document.getElementById("copyDominantBtn");
+
+      if (!scored.length || !pairs2D.length) {
+        emptyEl.style.display = "block";
+        contentEl.style.display = "none";
+        freqBadge.textContent = "AI Dominan 4D: -";
+        return;
+      }
+
+      const top4D = scored[0];
+      const n = pairs2D.length;
+      const last5Start = Math.max(0, n - 5);
+
+      const digitScoresInTop4 = top4D.digits.map(d => {
+        let last5Count = 0;
+        let doubleCount = 0;
+        pairs2D.forEach((p, idx) => {
+          const inK = p.kepala === d;
+          const inE = p.ekor === d;
+          if (inK || inE) {
+            if (idx >= last5Start) last5Count++;
+            if (inK && inE) doubleCount++;
+          }
+        });
+        const totalFreq = digitFreqMap[d] || 0;
+        const score = totalFreq * 10 + last5Count * 4 + doubleCount * 3;
+        return { digit: d, totalFreq, last5Count, doubleCount, score };
+      });
+
+      digitScoresInTop4.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (b.totalFreq !== a.totalFreq) return b.totalFreq - a.totalFreq;
+        return a.digit.localeCompare(b.digit);
+      });
+
+      const singleDigitPick = digitScoresInTop4[0];
+      freqBadge.textContent = `AI Dominan 4D: ${top4D.code}`;
+      emptyEl.style.display = "none";
+      contentEl.style.display = "block";
+
+      codeText.textContent = `AI TUNGGAL: ${singleDigitPick.digit} (dari 4D ${top4D.code})`;
+      reasonText.textContent =
+        `[${activeMarket}] Muncul ${singleDigitPick.totalFreq}× di 10 draw • 5 Draw Akhir ${singleDigitPick.last5Count}× • Ganda ${singleDigitPick.doubleCount}× (Skor 4D: ${top4D.hits}/${top4D.total})`;
+
+      applyBtn.onclick = () => applyAiToWajib(singleDigitPick.digit);
+      copyBtn.onclick = () => copySingleAiCode(singleDigitPick.digit);
+    }
+
+    function setExclusiveFilterChip(targetKey) {
+      const conflicts = {
+        noTwin: "onlyTwin", onlyTwin: "noTwin",
+        ekorGanjil: "ekorGenap", ekorGenap: "ekorGanjil",
+        kepalaGanjil: "kepalaGenap", kepalaGenap: "kepalaGanjil",
+        besar: "kecil", kecil: "besar"
+      };
+      if (conflicts[targetKey] && activeChips.has(conflicts[targetKey])) {
+        activeChips.delete(conflicts[targetKey]);
+        document.querySelector(`.chip[data-filter="${conflicts[targetKey]}"]`)?.classList.remove("active");
+      }
+      activeChips.add(targetKey);
+      document.querySelector(`.chip[data-filter="${targetKey}"]`)?.classList.add("active");
+    }
+
+    function rankDigitsByPosition(records, posKey, fallbackScores) {
+      const n = records.length;
+      const last5Start = Math.max(0, n - 5);
+      const allDigits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+      const posFreq = {};
+      const posLast5 = {};
+      allDigits.forEach(d => {
+        posFreq[d] = 0;
+        posLast5[d] = 0;
+      });
+
+      let validCount = 0;
+      records.forEach((rec, idx) => {
+        const val = rec[posKey];
+        if (val && /^[0-9]$/.test(val)) {
+          validCount++;
+          posFreq[val] = (posFreq[val] || 0) + 1;
+          if (idx >= last5Start) posLast5[val] = (posLast5[val] || 0) + 1;
+        }
+      });
+
+      const ranked = allDigits.map(d => {
+        const score = validCount > 0
+          ? (posFreq[d] * 12 + posLast5[d] * 5 + ((fallbackScores[d] || 0) * 0.1))
+          : (fallbackScores[d] || 0);
+        return {
+          digit: d,
+          freq: posFreq[d],
+          last5: posLast5[d],
+          score
+        };
+      });
+
+      ranked.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        if (b.freq !== a.freq) return b.freq - a.freq;
+        return a.digit.localeCompare(b.digit);
+      });
+
+      return { ranked, validCount, totalCount: n };
+    }
+
+    function applyDigitsToInput(inputId, digitsStr, label) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      el.value = digitsStr;
+      processAll();
+      showToast(`${label} (${digitsStr}) diterapkan!`);
+    }
+
+    function renderBbfsTarungColokSubSection(window10, pairs2D, digitFreqMap, kepalaFreqMap, ekorFreqMap) {
+      const emptyEl = document.getElementById("subRecEmptyMsg");
+      const gridEl = document.getElementById("subRecGrid");
+
+      if (!pairs2D.length) {
+        emptyEl.style.display = "block";
+        gridEl.style.display = "none";
+        return;
+      }
+
+      emptyEl.style.display = "none";
+      gridEl.style.display = "grid";
+
+      const n = pairs2D.length;
+      const last5Start = Math.max(0, n - 5);
+
+      const compositeScores = {};
+      Object.keys(digitFreqMap).forEach(d => {
+        let last5Appear = 0;
+        let doubleAppear = 0;
+        pairs2D.forEach((p, idx) => {
+          const inK = p.kepala === d;
+          const inE = p.ekor === d;
+          if (inK || inE) {
+            if (idx >= last5Start) last5Appear += 1;
+            if (inK && inE) doubleAppear += 1;
+          }
+        });
+        compositeScores[d] = (digitFreqMap[d] || 0) * 10 + last5Appear * 4 + doubleAppear * 3;
+      });
+
+      const rankedDigits = Object.keys(compositeScores).sort((a, b) => {
+        if (compositeScores[b] !== compositeScores[a]) return compositeScores[b] - compositeScores[a];
+        return a.localeCompare(b);
+      });
+
+      const posRecords = window10.map(tok => ({
+        kop: tok.length >= 3 ? tok[tok.length - 3] : null,
+        as: tok.length >= 4 ? tok[tok.length - 4] : null
+      }));
+
+      const kopResult = rankDigitsByPosition(posRecords, "kop", compositeScores);
+      const kop3 = kopResult.ranked.slice(0, 3).map(x => x.digit).join("");
+      const kop2 = kopResult.ranked.slice(0, 2).map(x => x.digit).join("");
+      const kopSummaryStr = kopResult.validCount > 0
+        ? kopResult.ranked.slice(0, 3).map(x => `${x.digit}(${x.freq}×)`).join(" ")
+        : "Cadangan 10 draw";
+
+      document.getElementById("recKop3Text").textContent = `AI KOP (3D): ${kop3}`;
+      document.getElementById("recKop2Text").textContent = `Inti 2D: ${kop2} • ${kopSummaryStr} (${kopResult.validCount}/${kopResult.totalCount} data KOP)`;
+      document.getElementById("applyKop3Btn").onclick = () => applyDigitsToInput("kopInput", kop3, "AI KOP 3 Digit");
+      document.getElementById("applyKop2Btn").onclick = () => applyDigitsToInput("kopInput", kop2, "AI KOP 2 Digit");
+      document.getElementById("copyKopBtn").onclick = () =>
+        writeToClipboard(`AI KOP ${activeMarket}: 3D=${kop3} | 2D=${kop2}`, () => showToast("AI KOP tersalin!"), () => showToast("Gagal menyalin."));
+
+      const asResult = rankDigitsByPosition(posRecords, "as", compositeScores);
+      const as2 = asResult.ranked.slice(0, 2).map(x => x.digit).join("");
+      const as1 = asResult.ranked.slice(0, 1).map(x => x.digit).join("");
+      const asSummaryStr = asResult.validCount > 0
+        ? asResult.ranked.slice(0, 2).map(x => `${x.digit}(${x.freq}×)`).join(" ")
+        : "Cadangan 10 draw";
+
+      document.getElementById("recAs2Text").textContent = `AI AS (2D): ${as2}`;
+      document.getElementById("recAs1Text").textContent = `Utama 1D: ${as1} • ${asSummaryStr} (${asResult.validCount}/${asResult.totalCount} data AS)`;
+      document.getElementById("applyAs2Btn").onclick = () => applyDigitsToInput("asInput", as2, "AI AS 2 Digit");
+      document.getElementById("applyAs1Btn").onclick = () => applyDigitsToInput("asInput", as1, "AI AS 1 Digit");
+      document.getElementById("copyAsBtn").onclick = () =>
+        writeToClipboard(`AI AS ${activeMarket}: 2D=${as2} | 1D=${as1}`, () => showToast("AI AS tersalin!"), () => showToast("Gagal menyalin."));
+
+      const bbfs7 = rankedDigits.slice(0, 7).sort().join("");
+      const bbfs6 = rankedDigits.slice(0, 6).sort().join("");
+
+      document.getElementById("recBbfs7Text").textContent = `BBFS 7D: ${bbfs7}`;
+      document.getElementById("recBbfs6Text").textContent = `BBFS 6D: ${bbfs6} (berbasis ${n} draw)`;
+      document.getElementById("applyBbfs7Btn").onclick = () => applyAiToWajib(bbfs7);
+      document.getElementById("copyBbfs7Btn").onclick = () =>
+        writeToClipboard(`BBFS 7D: ${bbfs7} | BBFS 6D: ${bbfs6}`, () => showToast("BBFS tersalin!"), () => showToast("Gagal menyalin."));
+
+      const topKepala = Object.entries(kepalaFreqMap)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .slice(0, 4)
+        .map(([d]) => d);
+      const topEkor = Object.entries(ekorFreqMap)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .slice(0, 4)
+        .map(([d]) => d);
+
+      const tarungDisplay = `${topKepala.join("")} vs ${topEkor.join("")}`;
+      document.getElementById("recTarungText").textContent = tarungDisplay;
+      document.getElementById("recTarungDetailText").textContent =
+        `Kepala kuat (${topKepala.map(d => `${d}:${kepalaFreqMap[d]}×`).join(" ")}) × Ekor kuat (${topEkor.map(d => `${d}:${ekorFreqMap[d]}×`).join(" ")})`;
+      document.getElementById("copyTarungBtn").onclick = () =>
+        writeToClipboard(`Tarung ${activeMarket}: ${tarungDisplay}`, () => showToast("Angka Tarung tersalin!"), () => showToast("Gagal menyalin."));
+
+      const cbTop2 = rankedDigits.slice(0, 2);
+      const bestK = Object.entries(kepalaFreqMap).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+      const bestE = Object.entries(ekorFreqMap).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+      document.getElementById("recCbCjText").textContent = `CB: ${cbTop2.join("&")} • CJ: K${bestK[0]}/E${bestE[0]}`;
+      document.getElementById("recCbCjDetailText").textContent =
+        `CB ${cbTop2.map(d => `${d}(${digitFreqMap[d]}×)`).join(" ")} • CJ Kep ${bestK[0]}(${bestK[1]}/${n}) & Ekor ${bestE[0]}(${bestE[1]}/${n})`;
+      document.getElementById("copyCbBtn").onclick = () =>
+        writeToClipboard(`Colok Bebas ${activeMarket}: ${cbTop2.join("")}`, () => showToast("Colok Bebas tersalin!"), () => showToast("Gagal menyalin."));
+      document.getElementById("copyCjBtn").onclick = () =>
+        writeToClipboard(`Colok Jitu ${activeMarket}: Kepala ${bestK[0]}, Ekor ${bestE[0]}`, () => showToast("Colok Jitu tersalin!"), () => showToast("Gagal menyalin."));
+
+      let besarCount = 0;
+      let kecilCount = 0;
+      let oddDigitsCount = 0;
+      let evenDigitsCount = 0;
+      let ekorOddCount = 0;
+      let ekorEvenCount = 0;
+
+      pairs2D.forEach(p => {
+        const num = parseInt(p.d2, 10);
+        if (num >= 50) besarCount++;
+        else kecilCount++;
+
+        const kOdd = parseInt(p.kepala, 10) % 2 !== 0;
+        const eOdd = parseInt(p.ekor, 10) % 2 !== 0;
+        if (kOdd) oddDigitsCount++;
+        else evenDigitsCount++;
+        if (eOdd) {
+          oddDigitsCount++;
+          ekorOddCount++;
+        } else {
+          evenDigitsCount++;
+          ekorEvenCount++;
+        }
+      });
+
+      const sizeRec = besarCount >= kecilCount
+        ? { label: "2D BESAR (50–99)", chip: "besar" }
+        : { label: "2D KECIL (00–49)", chip: "kecil" };
+
+      const parityRec = oddDigitsCount >= evenDigitsCount
+        ? { label: "GANJIL (Gj)", ekorChip: ekorOddCount >= ekorEvenCount ? "ekorGanjil" : "ekorGenap", ekorText: ekorOddCount >= ekorEvenCount ? "Ekor Ganjil" : "Ekor Genap" }
+        : { label: "GENAP (Gn)", ekorChip: ekorOddCount >= ekorEvenCount ? "ekorGanjil" : "ekorGenap", ekorText: ekorOddCount >= ekorEvenCount ? "Ekor Ganjil" : "Ekor Genap" };
+
+      document.getElementById("recSizeParityText").textContent = `${sizeRec.label} • ${parityRec.label}`;
+      document.getElementById("recSizeParityDetailText").textContent =
+        `Besar ${besarCount}/${n} vs Kecil ${kecilCount}/${n} • Ganjil ${oddDigitsCount}/${n * 2} vs Genap ${evenDigitsCount}/${n * 2} (${parityRec.ekorText})`;
+
+      document.getElementById("applySizeRecBtn").onclick = () => {
+        setExclusiveFilterChip(sizeRec.chip);
+        processAll();
+        showToast(`Filter ${sizeRec.label} diaktifkan!`);
+      };
+
+      document.getElementById("applyParityRecBtn").onclick = () => {
+        setExclusiveFilterChip(parityRec.ekorChip);
+        processAll();
+        showToast(`Filter ${parityRec.ekorText} diaktifkan!`);
+      };
+    }
+
+    function runAiBacktest10() {
+      const entry = ensureMarketEntry(activeMarket);
+      const rawText = document.getElementById("resultHistoryInput").value;
+      const allTokens = parseResultTokens(rawText);
+      const window10 = allTokens.slice(-10);
+
+      const effectiveCount = Math.max(entry.loggedCount || 0, allTokens.length);
+      const cyclePos = effectiveCount === 0 ? 0 : ((effectiveCount - 1) % 5) + 1;
+      const isCalibrationDue = effectiveCount > 0 && effectiveCount % 5 === 0;
+
+      const cycleBadge = document.getElementById("aiCycleBadge");
+      const statusEl = document.getElementById("aiCalibrationStatus");
+      const winBadge = document.getElementById("aiWindowCountBadge");
+      const previewEl = document.getElementById("rollingWindowPreview");
+      const listEl = document.getElementById("aiRankListContainer");
+
+      cycleBadge.textContent = `Siklus ${cyclePos}/5`;
+      winBadge.textContent = `${window10.length}/10 Draw Aktif`;
+
+      if (effectiveCount === 0) {
+        statusEl.textContent = `${activeMarket}: Rolling 10 Putaran • Kalibrasi ulang setiap 5 putaran`;
+      } else if (isCalibrationDue) {
+        statusEl.textContent = `${activeMarket}: Kalibrasi Siklus 5 (#${effectiveCount}) — 10 draw terbaru aktif`;
+      } else {
+        statusEl.textContent = `${activeMarket}: Siklus ${cyclePos}/5 (Total ${effectiveCount} draw) — 10 draw akhir`;
+      }
+
+      if (!window10.length) {
+        previewEl.textContent = `Jendela 10 Putaran (${activeMarket}): (kosong)`;
+        renderDominantAiBox([], [], {});
+        renderBbfsTarungColokSubSection([], [], {}, {}, {});
+        listEl.innerHTML = `<div class="empty-msg">Masukkan result untuk pasaran ${escapeHtml(activeMarket)} lalu klik Simpan Data Result.</div>`;
+        return;
+      }
+
+      const digitFreqMap = { "0": 0, "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0 };
+      const kepalaFreqMap = { "0": 0, "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0 };
+      const ekorFreqMap = { "0": 0, "1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0, "9": 0 };
+
+      const pairs2D = window10.map(tok => {
+        const d2 = tok.slice(-2);
+        const kepala = d2[0];
+        const ekor = d2[1];
+        digitFreqMap[kepala] = (digitFreqMap[kepala] || 0) + 1;
+        digitFreqMap[ekor] = (digitFreqMap[ekor] || 0) + 1;
+        kepalaFreqMap[kepala] = (kepalaFreqMap[kepala] || 0) + 1;
+        ekorFreqMap[ekor] = (ekorFreqMap[ekor] || 0) + 1;
+        return {
+          raw: tok,
+          d2,
+          kepala,
+          ekor
+        };
+      });
+
+      previewEl.textContent = `Jendela ${activeMarket} (${pairs2D.length}/10): ${pairs2D.map(p => `${p.raw}[${p.d2}]`).join(" • ")}`;
+
+      const categoryFilter = document.getElementById("aiFilterCategory").value;
+      const candidates = ALL_4D_SETS.filter(item => {
+        if (categoryFilter === "ODD_HEAVY") return item.oddCount >= 3;
+        if (categoryFilter === "EVEN_HEAVY") return item.evenCount >= 3;
+        if (categoryFilter === "BALANCED") return item.oddCount === 2 && item.evenCount === 2;
+        return true;
+      });
+
+      const n = pairs2D.length;
+      const last5Start = Math.max(0, n - 5);
+
+      const scored = candidates.map(item => {
+        let hits = 0;
+        let doubleHits = 0;
+        let last5Hits = 0;
+        const missDraws = [];
+
+        pairs2D.forEach((p, idx) => {
+          const kHit = item.digits.includes(p.kepala);
+          const eHit = item.digits.includes(p.ekor);
+          if (kHit || eHit) {
+            hits++;
+            if (idx >= last5Start) last5Hits++;
+            if (kHit && eHit) doubleHits++;
+          } else {
+            missDraws.push(p.d2);
+          }
+        });
+
+        const digitWeightScore = item.digits.reduce((acc, d) => acc + (digitFreqMap[d] || 0), 0);
+
+        return {
+          code: item.code,
+          digits: item.digits,
+          hits,
+          total: n,
+          doubleHits,
+          last5Hits,
+          last5Total: n - last5Start,
+          digitWeightScore,
+          oddCount: item.oddCount,
+          evenCount: item.evenCount,
+          missDraws
+        };
+      });
+
+      scored.sort((a, b) => {
+        if (b.hits !== a.hits) return b.hits - a.hits;
+        if (b.last5Hits !== a.last5Hits) return b.last5Hits - a.last5Hits;
+        if (b.doubleHits !== a.doubleHits) return b.doubleHits - a.doubleHits;
+        if (b.digitWeightScore !== a.digitWeightScore) return b.digitWeightScore - a.digitWeightScore;
+        return a.code.localeCompare(b.code);
+      });
+
+      renderDominantAiBox(scored, pairs2D, digitFreqMap);
+      renderBbfsTarungColokSubSection(window10, pairs2D, digitFreqMap, kepalaFreqMap, ekorFreqMap);
+
+      const top12 = scored.slice(0, 12);
+      listEl.innerHTML = top12.map((item, idx) => {
+        const missText = item.missDraws.length ? `Patah: ${item.missDraws.join(",")}` : "Anti-patah (0 miss)";
+        return `
+          <div class="ai-rank-card ${idx < 3 ? "top-pick" : ""}">
+            <div class="ai-rank-main">
+              <div class="ai-code-line">#${idx + 1} • AI ${escapeHtml(item.code)} <span class="badge">${item.hits}/${item.total}</span></div>
+              <div class="ai-meta-line">5 Draw Akhir: ${item.last5Hits}/${item.last5Total} • Ganda: ${item.doubleHits}× • Bobot: ${item.digitWeightScore} • ${escapeHtml(missText)}</div>
+            </div>
+            <div class="ai-rank-actions">
+              <button type="button" class="btn-emerald btn-sm" onclick="applyAiToWajib('${escapeAttr(item.code)}')">Pakai ke AI Wajib</button>
+              <button type="button" class="btn-outline btn-sm" onclick="copySingleAiCode('${escapeAttr(item.code)}')">Salin</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function applyAiToWajib(code) {
+      document.getElementById("aiWajibInput").value = code;
+      processAll();
+      showToast(`AI/Set ${code} diterapkan ke Angka Ikut / AI Wajib!`);
+    }
+
+    function copySingleAiCode(code) {
+      writeToClipboard(code, () => showToast(`${code} tersalin!`), () => showToast("Gagal menyalin."));
+    }
+
+    function selectGenerateTier(tier) {
+      activeTier = tier;
+      ["2D", "3D", "4D"].forEach(t => {
+        const btn = document.getElementById(`genBtn${t}`);
+        if (btn) btn.classList.toggle("active", t === tier);
+      });
+      renderActiveTierTampungan();
+      showToast(`Menampilkan GENERATE ${tier}`);
+    }
+
+    function loadMastersFromStorage() {
+      try {
+        isMasterPanelHidden = localStorage.getItem(DB_HIDDEN_KEY) === "1";
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          masters = Array.isArray(parsed) && parsed.length > 0 ? parsed : JSON.parse(JSON.stringify(DEFAULT_MASTERS));
+        } else {
+          masters = JSON.parse(JSON.stringify(DEFAULT_MASTERS));
+          saveMastersToStorage();
+        }
+        const savedActive = localStorage.getItem(ACTIVE_KEY);
+        selectedMasterId = (savedActive && (savedActive === "master-ab" || masters.some(m => m.id === savedActive)))
+          ? savedActive
+          : "master-ab";
+      } catch (e) {
+        masters = JSON.parse(JSON.stringify(DEFAULT_MASTERS));
+      }
+      applyMasterPanelState();
+      renderMasterList();
+    }
+
+    function saveMastersToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(masters));
+        localStorage.setItem(ACTIVE_KEY, selectedMasterId || "");
+      } catch (e) {}
+    }
+
+    function getCombinedABLines() {
+      const mA = masters.find(m => m.id === "master-a") || DEFAULT_MASTERS[0];
+      const mB = masters.find(m => m.id === "master-b") || DEFAULT_MASTERS[1];
+      const parsed = parseLines2DAnd3D(`${mA.lines}*${mB.lines}*${EXTRA_AB_LINES}`);
+      return [...parsed.lines2D, ...parsed.lines3D].join("*");
+    }
+
+    function updateComboInfo() {
+      const comboStr = getCombinedABLines();
+      const p = parseLines2DAnd3D(comboStr);
+      const total = p.lines2D.length + p.lines3D.length;
+      const el = document.getElementById("comboInfoText");
+      if (el) {
+        el.textContent = `Master A & B (+44*47*74*77): ${total} Line (${p.lines2D.length}×2D • ${p.lines3D.length}×3D)`;
+      }
+    }
+
+    function setApplyMode(mode) {
+      applyMode = mode;
+      document.getElementById("pillReplace").classList.toggle("active", mode === "replace");
+      document.getElementById("pillAppend").classList.toggle("active", mode === "append");
+      showToast(mode === "replace" ? "Mode ambil: Timpa Input" : "Mode ambil: Gabung (+) ke Input");
+    }
+
+    function renderMasterList() {
+      updateComboInfo();
+      const container = document.getElementById("masterListContainer");
+      if (!masters.length) {
+        container.innerHTML = `<div class="empty-msg">Belum ada preset Master.</div>`;
+        return;
+      }
+
+      container.innerHTML = masters.map(m => {
+        const count = parseLines2DAnd3D(m.lines).lines2D.length + parseLines2DAnd3D(m.lines).lines3D.length;
+        const isSelected = m.id === selectedMasterId;
+        return `
+          <div class="master-item ${isSelected ? "selected" : ""}">
+            <div class="master-item-head">
+              <span class="master-name">${escapeHtml(m.name)}</span>
+              <span class="badge badge-gold">${count} Line</span>
+            </div>
+            <div class="master-preview">${escapeHtml(m.lines)}</div>
+            <div class="master-item-btns">
+              <button type="button" class="btn-emerald btn-sm" onclick="useMasterPreset('${escapeAttr(m.id)}')">Gunakan ${escapeHtml(m.name)}</button>
+              <button type="button" class="btn-blue btn-sm" onclick="editMasterToInput('${escapeAttr(m.id)}')">Muat & Edit</button>
+              <button type="button" class="btn-outline btn-sm" onclick="copyMasterDirect('${escapeAttr(m.id)}')">Salin</button>
+              ${masters.length > 1 ? `<button type="button" class="btn-danger btn-sm" onclick="deleteMasterPreset('${escapeAttr(m.id)}')">Hapus</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function useMasterAB() {
+      const combined = getCombinedABLines();
+      if (!combined) return showToast("Master A & B kosong!");
+      selectedMasterId = "master-ab";
+      saveMastersToStorage();
+      renderMasterList();
+
+      const inputEl = document.getElementById("rawInput");
+      if (applyMode === "append" && inputEl.value.trim()) {
+        const merged = parseLines2DAnd3D(inputEl.value + "*" + combined);
+        inputEl.value = [...merged.lines2D, ...merged.lines3D].join("*");
+        showToast("Master A & B (+44*47*74*77) digabungkan!");
+      } else {
+        inputEl.value = combined;
+        showToast("Master A & B (+44*47*74*77) dimuat!");
+      }
+      processAll();
+    }
+
+    function useMasterPreset(id) {
+      const preset = masters.find(m => m.id === id);
+      if (!preset) return;
+      selectedMasterId = id;
+      saveMastersToStorage();
+      renderMasterList();
+
+      const inputEl = document.getElementById("rawInput");
+      if (applyMode === "append" && inputEl.value.trim()) {
+        const merged = parseLines2DAnd3D(inputEl.value + "*" + preset.lines);
+        inputEl.value = [...merged.lines2D, ...merged.lines3D].join("*");
+        showToast(`${preset.name} digabungkan!`);
+      } else {
+        inputEl.value = preset.lines;
+        showToast(`${preset.name} dimuat!`);
+      }
+      processAll();
+    }
+
+    function editMasterToInput(id) {
+      const preset = masters.find(m => m.id === id);
+      if (!preset) return;
+      selectedMasterId = id;
+      saveMastersToStorage();
+      renderMasterList();
+      document.getElementById("rawInput").value = preset.lines;
+      document.getElementById("newMasterName").value = preset.name;
+      document.getElementById("newMasterLines").value = preset.lines;
+      processAll();
+      showToast(`${preset.name} dimuat ke form edit`);
+    }
+
+    function copyMasterDirect(id) {
+      const preset = masters.find(m => m.id === id);
+      if (!preset) return;
+      writeToClipboard(preset.lines, () => showToast(`${preset.name} tersalin!`), () => showToast("Gagal menyalin."));
+    }
+
+    function saveNewMasterPreset() {
+      const nameInput = document.getElementById("newMasterName");
+      const linesInput = document.getElementById("newMasterLines");
+      const name = (nameInput.value || "").trim() || `Master ${masters.length + 1}`;
+      const rawLines = (linesInput.value || "").trim() || document.getElementById("rawInput").value.trim();
+      const parsed = parseLines2DAnd3D(rawLines);
+      const cleanLines = [...parsed.lines2D, ...parsed.lines3D].join("*");
+
+      if (!cleanLines) return showToast("Masukkan line 2db/3D terlebih dahulu!");
+
+      const idx = masters.findIndex(m => m.name.toLowerCase() === name.toLowerCase());
+      if (idx >= 0) {
+        masters[idx].lines = cleanLines;
+        selectedMasterId = masters[idx].id;
+        showToast(`Preset "${name}" diperbarui!`);
+      } else {
+        const newId = "master-" + Date.now();
+        masters.push({ id: newId, name, lines: cleanLines });
+        selectedMasterId = newId;
+        showToast(`Preset "${name}" tersimpan!`);
+      }
+
+      saveMastersToStorage();
+      renderMasterList();
+      nameInput.value = "";
+      linesInput.value = "";
+    }
+
+    function deleteMasterPreset(id) {
+      if (masters.length <= 1) return showToast("Minimal sisakan 1 preset.");
+      masters = masters.filter(m => m.id !== id);
+      if (selectedMasterId === id) selectedMasterId = masters[0].id;
+      saveMastersToStorage();
+      renderMasterList();
+      showToast("Preset dihapus");
+    }
+
+    function restoreDefaultMasters() {
+      masters = JSON.parse(JSON.stringify(DEFAULT_MASTERS));
+      selectedMasterId = "master-ab";
+      saveMastersToStorage();
+      renderMasterList();
+      showToast("Master A & B bawaan dipulihkan!");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function extractDigits(str) {
+      const matches = (str || "").match(/[0-9]/g);
+      return matches ? [...new Set(matches)] : [];
+    }
+
+    function parseLines2DAnd3D(raw) {
+      const tokens = (raw || "").split(/[^0-9]+/).filter(Boolean);
+      const lines2D = [];
+      const lines3D = [];
+
+      tokens.forEach(tok => {
+        if (tok.length === 2) lines2D.push(tok);
+        else if (tok.length === 3) lines3D.push(tok);
+        else if (tok.length > 3 && tok.length % 3 === 0) {
+          for (let i = 0; i < tok.length; i += 3) lines3D.push(tok.slice(i, i + 3));
+        } else if (tok.length > 3 && tok.length % 2 === 0) {
+          for (let i = 0; i < tok.length; i += 2) lines2D.push(tok.slice(i, i + 2));
+        }
+      });
+
+      return { lines2D: [...new Set(lines2D)], lines3D: [...new Set(lines3D)] };
+    }
+
+    function getBiji2D(d2) {
+      let sum = parseInt(d2[0], 10) + parseInt(d2[1], 10);
+      while (sum >= 10) sum = Math.floor(sum / 10) + (sum % 10);
+      return String(sum);
+    }
+
+    function buildLineGroups(lines) {
+      const groups = {
+        ALL: [...lines],
+        BESAR_KG_EG: [],
+        BESAR_KG_EKG: [],
+        BESAR_KGN_EG: [],
+        BESAR_KGN_EKG: [],
+        KECIL_KG_EG: [],
+        KECIL_KG_EKG: [],
+        KECIL_KGN_EG: [],
+        KECIL_KGN_EKG: []
+      };
+
+      lines.forEach(line => {
+        const kDigit = parseInt(line[line.length - 2], 10);
+        const eDigit = parseInt(line[line.length - 1], 10);
+        const val2D = parseInt(line.slice(-2), 10);
+
+        const sizePrefix = val2D >= 50 ? "BESAR" : "KECIL";
+        const kCode = kDigit % 2 !== 0 ? "KG" : "KGN";
+        const eCode = eDigit % 2 !== 0 ? "EKG" : "EG";
+        const bucketKey = `${sizePrefix}_${kCode}_${eCode}`;
+
+        if (groups[bucketKey]) groups[bucketKey].push(line);
+      });
+
+      return groups;
+    }
+
+    function formatSeparatedBucketText(tier, bucketLabel, prefix, groups) {
+      const parts = [];
+      let totalCount = 0;
+
+      SUB_ITEMS_ORDER.forEach(item => {
+        const key = `${prefix}_${item.key}`;
+        const arr = groups[key] || [];
+        totalCount += arr.length;
+        if (arr.length > 0) {
+          parts.push(`[${item.title}] (${arr.length} Line):\n${arr.join("*")}`);
+        }
+      });
+
+      if (totalCount === 0) return { text: "", count: 0 };
+
+      return {
+        text: `=== ${tier} — ${bucketLabel} ===\n\n${parts.join("\n\n")}`,
+        count: totalCount
+      };
+    }
+
+    function renderActiveTierTampungan() {
+      const groups = resultGroupsStore[activeTier] || {};
+      const allLines = groups.ALL || [];
+
+      const besarCount =
+        (groups.BESAR_KG_EG || []).length +
+        (groups.BESAR_KG_EKG || []).length +
+        (groups.BESAR_KGN_EG || []).length +
+        (groups.BESAR_KGN_EKG || []).length;
+
+      const kecilCount =
+        (groups.KECIL_KG_EG || []).length +
+        (groups.KECIL_KG_EKG || []).length +
+        (groups.KECIL_KGN_EG || []).length +
+        (groups.KECIL_KGN_EKG || []).length;
+
+      document.getElementById("summaryMainText").innerHTML = `⚡ MODE AKTIF: <span>GENERATE ${escapeHtml(activeTier)}</span>`;
+      document.getElementById("summaryTotalText").textContent = `📦 Total Line Lolos: ${allLines.length} Line (${activeTier})`;
+      document.getElementById("summaryBreakdownText").innerHTML = `
+        <span>🟨 Kelompok Besar (50–99): <b>${besarCount} Line</b></span>
+        <span>🟦 Kelompok Kecil (00–49): <b>${kecilCount} Line</b></span>
+      `;
+
+      const tampungan = document.getElementById("scrollTampungan");
+      if (!allLines.length) {
+        const hint = activeTier === "3D"
+          ? "Masukkan line 3D langsung atau isi Digit KOP untuk menyusun 3D..."
+          : activeTier === "4D"
+            ? "Masukkan Digit AS dan miliki line 3D (langsung atau via KOP) untuk menyusun 4D..."
+            : "Belum ada line 2D yang lolos filter...";
+        tampungan.innerHTML = `<div class="empty-msg">${escapeHtml(hint)}</div>`;
+      } else {
+        const renderBucketSection = (prefix, titleText, titleClass) => {
+          const cardsHtml = SUB_ITEMS_ORDER.map(item => {
+            const key = `${prefix}_${item.key}`;
+            const arr = groups[key] || [];
+            return `
+              <div class="sub-group-card">
+                <div class="sub-group-top">
+                  <span>${escapeHtml(item.title)}</span>
+                  <span class="sub-count">${arr.length} Line</span>
+                </div>
+                <div class="sub-lines">
+                  ${arr.length ? escapeHtml(arr.join("*")) : `<span class="empty-msg">-</span>`}
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="tampungan-block">
+              <div class="tampungan-section-title ${titleClass}">${escapeHtml(titleText)}</div>
+              ${cardsHtml}
+            </div>
+          `;
+        };
+
+        tampungan.innerHTML =
+          renderBucketSection("BESAR", `🟨 KELOMPOK BESAR (50–99) • ${besarCount} Line`, "title-besar") +
+          renderBucketSection("KECIL", `🟦 KELOMPOK KECIL (00–49) • ${kecilCount} Line`, "title-kecil");
+      }
+
+      populateBottomDropdown(groups, besarCount, kecilCount);
+    }
+
+    function populateBottomDropdown(groups, besarCount, kecilCount) {
+      const sel = document.getElementById("bottomGroupSelect");
+      if (!sel) return;
+      const prev = sel.value || "ALL_GROUPS_BESAR";
+
+      const opts = [
+        `<option value="ALL_GROUPS_BESAR">Semua Besar (${besarCount} Line)</option>`,
+        `<option value="ALL_GROUPS_KECIL">Semua Kecil (${kecilCount} Line)</option>`,
+        ...SUB_ITEMS_ORDER.map(i => {
+          const k = `BESAR_${i.key}`;
+          return `<option value="${k}">Besar • ${i.shortLabel} (${(groups[k] || []).length})</option>`;
+        }),
+        ...SUB_ITEMS_ORDER.map(i => {
+          const k = `KECIL_${i.key}`;
+          return `<option value="${k}">Kecil • ${i.shortLabel} (${(groups[k] || []).length})</option>`;
+        })
+      ];
+
+      sel.innerHTML = opts.join("");
+      if ([...sel.options].some(o => o.value === prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function copyActiveMurni() {
+      const groups = resultGroupsStore[activeTier] || {};
+      const arr = groups.ALL || [];
+      if (!arr.length) return showToast(`Line murni ${activeTier} kosong (0 Line)!`);
+      writeToClipboard(
+        arr.join("*"),
+        () => showToast(`Copy Line Murni ${activeTier} (${arr.length} Line) berhasil!`),
+        () => showToast("Gagal menyalin.")
+      );
+    }
+
+    function copyFromBottomDropdown() {
+      const sel = document.getElementById("bottomGroupSelect");
+      const key = sel ? sel.value : "ALL_GROUPS_BESAR";
+      const groups = resultGroupsStore[activeTier] || {};
+
+      if (key === "ALL_GROUPS_BESAR" || key === "ALL_GROUPS_KECIL") {
+        const prefix = key === "ALL_GROUPS_BESAR" ? "BESAR" : "KECIL";
+        const label = prefix === "BESAR" ? "SEMUA KELOMPOK BESAR (50–99)" : "SEMUA KELOMPOK KECIL (00–49)";
+        const res = formatSeparatedBucketText(activeTier, label, prefix, groups);
+        if (!res.text || res.count === 0) return showToast(`${label} kosong (0 Line)!`);
+        writeToClipboard(
+          res.text,
+          () => showToast(`${activeTier} ${label} (${res.count} Line) tersalin terpisah!`),
+          () => showToast("Gagal menyalin.")
+        );
+        return;
+      }
+
+      const arr = groups[key] || [];
+      if (!arr.length) return showToast(`Kelompok ini kosong (0 Line)!`);
+      writeToClipboard(
+        arr.join("*"),
+        () => showToast(`${activeTier} [${key}] (${arr.length} Line) tersalin!`),
+        () => showToast("Gagal menyalin.")
+      );
+    }
+
+    function passesFilter(line, aiWajib, angkaMati, kepalaWajib, ekorWajib, jumlahDigits, jumlahMode) {
+      const digits = line.split("");
+      const k = line[line.length - 2];
+      const e = line[line.length - 1];
+      const d2 = k + e;
+      const num2D = parseInt(d2, 10);
+
+      if (aiWajib.length > 0 && !digits.some(d => aiWajib.includes(d))) return false;
+      if (angkaMati.length > 0 && digits.some(d => angkaMati.includes(d))) return false;
+      if (kepalaWajib.length > 0 && !kepalaWajib.includes(k)) return false;
+      if (ekorWajib.length > 0 && !ekorWajib.includes(e)) return false;
+
+      if (jumlahDigits.length > 0) {
+        const biji = getBiji2D(d2);
+        if (jumlahMode === "keep" && !jumlahDigits.includes(biji)) return false;
+        if (jumlahMode === "drop" && jumlahDigits.includes(biji)) return false;
+      }
+
+      if (activeChips.has("noTwin") && k === e) return false;
+      if (activeChips.has("onlyTwin") && k !== e) return false;
+      if (activeChips.has("ekorGanjil") && parseInt(e, 10) % 2 === 0) return false;
+      if (activeChips.has("ekorGenap") && parseInt(e, 10) % 2 !== 0) return false;
+      if (activeChips.has("kepalaGanjil") && parseInt(k, 10) % 2 === 0) return false;
+      if (activeChips.has("kepalaGenap") && parseInt(k, 10) % 2 !== 0) return false;
+      if (activeChips.has("besar") && num2D < 50) return false;
+      if (activeChips.has("kecil") && num2D >= 50) return false;
+
+      return true;
+    }
+
+    function expandBB2D(line) {
+      const res = [line];
+      if (isBB && line[0] !== line[1]) res.push(line[1] + line[0]);
+      return res;
+    }
+
+    function expandBB3D(line) {
+      if (!isBB) return [line];
+      const chars = line.split("");
+      const perms = new Set([line]);
+      function permute(arr, l) {
+        if (l === arr.length - 1) {
+          perms.add(arr.join(""));
+          return;
+        }
+        for (let i = l; i < arr.length; i++) {
+          [arr[l], arr[i]] = [arr[i], arr[l]];
+          permute(arr, l + 1);
+          [arr[l], arr[i]] = [arr[i], arr[l]];
+        }
+      }
+      permute(chars, 0);
+      return [...perms];
+    }
+
+    function toggleBB() {
+      isBB = !isBB;
+      const btn = document.getElementById("bbToggleBtn");
+      btn.textContent = `BB: ${isBB ? "ON" : "OFF"}`;
+      btn.classList.toggle("active", isBB);
+      processAll();
+    }
+
+    function toggleChip(el) {
+      const key = el.getAttribute("data-filter");
+      if (activeChips.has(key)) {
+        activeChips.delete(key);
+        el.classList.remove("active");
+      } else {
+        setExclusiveFilterChip(key);
+      }
+      processAll();
+    }
+
+    function formatRawInput() {
+      const parsed = parseLines2DAnd3D(document.getElementById("rawInput").value);
+      document.getElementById("rawInput").value = [...parsed.lines2D, ...parsed.lines3D].join("*");
+      processAll();
+    }
+
+    function clearInput(id) {
+      document.getElementById(id).value = "";
+      processAll();
+    }
+
+    function resetFilters() {
+      ["aiWajibInput", "angkaMatiInput", "kepalaWajibInput", "ekorWajibInput", "jumlahInput"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("jumlahMode").value = "keep";
+      activeChips.clear();
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      processAll();
+    }
+
+    function loadSample() {
+      document.getElementById("rawInput").value = "11*14*16*17*19*52*63*74*85";
+      document.getElementById("kopInput").value = "23";
+      document.getElementById("asInput").value = "4";
+      resetFilters();
+      processAll();
+      showToast("Contoh 2db + KOP 23 + AS 4 dimuat!");
+    }
+
+    function loadSample3D() {
+      document.getElementById("rawInput").value = "211*214*252*263*274";
+      document.getElementById("kopInput").value = "";
+      document.getElementById("asInput").value = "4";
+      resetFilters();
+      processAll();
+      showToast("Contoh Line 3D + AS 4 dimuat!");
+    }
+
+    function resetAll() {
+      document.getElementById("rawInput").value = "";
+      document.getElementById("kopInput").value = "";
+      document.getElementById("asInput").value = "";
+      isBB = false;
+      const btn = document.getElementById("bbToggleBtn");
+      btn.textContent = "BB: OFF";
+      btn.classList.remove("active");
+      resetFilters();
+      showToast("Semua kolom direset");
+    }
+
+    function processAll() {
+      const parsed = parseLines2DAnd3D(document.getElementById("rawInput").value);
+      const totalRaw = parsed.lines2D.length + parsed.lines3D.length;
+      document.getElementById("rawCountBadge").textContent =
+        `${totalRaw} Line (${parsed.lines2D.length}×2D • ${parsed.lines3D.length}×3D)`;
+
+      let pool2D = [];
+      parsed.lines2D.forEach(d2 => pool2D.push(...expandBB2D(d2)));
+      pool2D = [...new Set(pool2D)];
+
+      let directPool3D = [];
+      parsed.lines3D.forEach(d3 => directPool3D.push(...expandBB3D(d3)));
+      directPool3D = [...new Set(directPool3D)];
+
+      const aiWajib = extractDigits(document.getElementById("aiWajibInput").value);
+      const angkaMati = extractDigits(document.getElementById("angkaMatiInput").value);
+      const kepalaWajib = extractDigits(document.getElementById("kepalaWajibInput").value);
+      const ekorWajib = extractDigits(document.getElementById("ekorWajibInput").value);
+      const jumlahDigits = extractDigits(document.getElementById("jumlahInput").value);
+      const jumlahMode = document.getElementById("jumlahMode").value;
+
+      const filtered2D = pool2D.filter(d2 =>
+        passesFilter(d2, aiWajib, angkaMati, kepalaWajib, ekorWajib, jumlahDigits, jumlahMode)
+      );
+      const filteredDirect3D = directPool3D.filter(d3 =>
+        passesFilter(d3, aiWajib, angkaMati, kepalaWajib, ekorWajib, jumlahDigits, jumlahMode)
+      );
+
+      document.getElementById("filteredCountBadge").textContent =
+        `${filtered2D.length + filteredDirect3D.length} Lolos (${filtered2D.length}×2D • ${filteredDirect3D.length}×3D)`;
+
+      resultGroupsStore["2D"] = buildLineGroups(filtered2D);
+
+      const kopDigits = extractDigits(document.getElementById("kopInput").value);
+      const generated3D = [];
+      if (filtered2D.length > 0 && kopDigits.length > 0) {
+        kopDigits.forEach(kop => filtered2D.forEach(d2 => generated3D.push(kop + d2)));
+      }
+      const final3D = [...new Set([...filteredDirect3D, ...generated3D])];
+      resultGroupsStore["3D"] = buildLineGroups(final3D);
+
+      const asDigits = extractDigits(document.getElementById("asInput").value);
+      const lines4D = [];
+      if (final3D.length > 0 && asDigits.length > 0) {
+        asDigits.forEach(as => final3D.forEach(d3 => lines4D.push(as + d3)));
+      }
+      resultGroupsStore["4D"] = buildLineGroups([...new Set(lines4D)]);
+
+      renderActiveTierTampungan();
+    }
+
+    function writeToClipboard(text, onSuccess, onFail) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+          if (fallbackCopyText(text)) onSuccess();
+          else if (onFail) onFail();
+        });
+      } else {
+        if (fallbackCopyText(text)) onSuccess();
+        else if (onFail) onFail();
+      }
+    }
+
+    function fallbackCopyText(text) {
+      try {
+        const tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.setAttribute("readonly", "");
+        tempArea.style.position = "fixed";
+        tempArea.style.top = "0";
+        tempArea.style.left = "0";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.focus();
+        tempArea.select();
+        tempArea.setSelectionRange(0, tempArea.value.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(tempArea);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    loadMastersFromStorage();
+    loadResultsState();
+    processAll();
+  </script>
+</body>
+</html>
