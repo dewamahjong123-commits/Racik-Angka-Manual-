@@ -449,6 +449,23 @@
       overflow-wrap: anywhere;
     }
 
+    .bbfs-target-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .bbfs-target-row select {
+      width: auto;
+      flex: 1 1 115px;
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--gold);
+    }
+
     .window-preview {
       font-family: "Courier New", Courier, monospace;
       font-size: 0.76rem;
@@ -531,6 +548,12 @@
       transform: scale(0.97);
     }
 
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .btn-sm {
       padding: 5px 8px;
       font-size: 0.72rem;
@@ -582,6 +605,16 @@
       color: var(--emerald);
     }
 
+    .filter-rule-notice {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      background-color: var(--bg-input);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-bottom: 6px;
+    }
+
     .chip-group {
       display: flex;
       flex-wrap: wrap;
@@ -603,6 +636,11 @@
       background-color: var(--gold-soft);
       border-color: var(--gold);
       color: var(--gold);
+    }
+
+    .chip:disabled {
+      opacity: 0.32;
+      text-decoration: line-through;
     }
 
     .gen-grid {
@@ -869,7 +907,7 @@
     <div class="header">
       <div class="header-title">
         <h1>TRISULA MATRIX — RACIK MANUAL</h1>
-        <p>Master A & B (+44*47*74*77) • AI Tunggal, KOP, AS & BBFS 10 Draw • 2D / 3D / 4D</p>
+        <p>Master Utama 00–99 • Master A (Besar) & B (Kecil) • AI 2DB/KOP/AS 5D • BBFS 6D & 7D</p>
       </div>
       <div class="header-actions">
         <button type="button" class="btn-gold" onclick="loadSample()">Contoh 2db</button>
@@ -881,7 +919,7 @@
     <!-- PANEL 1: DATABASE LINE MASTER & INPUT DASAR -->
     <div class="card">
       <div class="card-header">
-        <div class="card-title">1. Database Line Master & Input Dasar</div>
+        <div class="card-title">1. Database Line Master (00–99, A & B) & Input Dasar</div>
         <div class="card-header-right">
           <span class="badge" id="rawCountBadge">0 Line (0×2D • 0×3D)</span>
           <button type="button" id="toggleDbBtn" class="btn-outline btn-sm" onclick="toggleMasterPanel()">Sembunyikan DB</button>
@@ -890,8 +928,8 @@
 
       <div class="master-bar">
         <div class="master-combo-bar">
-          <span class="master-combo-info" id="comboInfoText">Master A & B (+44*47*74*77): siap dimuat</span>
-          <button type="button" class="btn-purple btn-sm" onclick="useMasterAB()">Gunakan Master A & B</button>
+          <span class="master-combo-info" id="comboInfoText">Master Utama (00–99): 100 Line 2DB lengkap</span>
+          <button type="button" class="btn-purple btn-sm" onclick="useMasterUtama()">Gunakan Master Utama (00–99)</button>
         </div>
 
         <div id="masterCollapsibleBody" class="collapsible-body">
@@ -913,14 +951,14 @@
             </div>
             <div class="btn-row">
               <button type="button" class="btn-emerald btn-sm" onclick="saveNewMasterPreset()">+ Simpan Preset</button>
-              <button type="button" class="btn-outline btn-sm" onclick="restoreDefaultMasters()">Pulihkan Master A & B</button>
+              <button type="button" class="btn-outline btn-sm" onclick="restoreDefaultMasters()">Pulihkan Master 00–99, A & B</button>
             </div>
           </div>
         </div>
       </div>
 
       <label for="rawInput">Input Line Dasar Manual (2db atau 3D — pemisah bebas: *, koma, spasi, baris baru)</label>
-      <textarea id="rawInput" placeholder="Pilih Master A / Master B / Master A & B di atas atau ketik manual (contoh: 11*14*16*17*19*52*63*74*85)" oninput="processAll()"></textarea>
+      <textarea id="rawInput" placeholder="Pilih Master Utama (00–99), Master A (Besar), atau Master B (Kecil) di atas atau ketik manual" oninput="handleManualRawInput()"></textarea>
       <div class="btn-row">
         <button type="button" class="btn-outline" onclick="formatRawInput()">Rapikan (*)</button>
         <button type="button" id="bbToggleBtn" class="toggle-bb" onclick="toggleBB()">BB: OFF</button>
@@ -931,7 +969,7 @@
     <!-- PANEL 1B: PENCARI VARIAN AI 4 DIGIT (10 PUTARAN / KALIBRASI TIAP 5 PUTARAN) -->
     <div class="card">
       <div class="card-header">
-        <div class="card-title">1B. Pencari AI Tunggal, KOP, AS & BBFS (10 Draw • Tiap 5 Draw)</div>
+        <div class="card-title">1B. Pencari AI Tunggal, AI 2DB/KOP/AS (5D) & BBFS (10 Draw • Tiap 5 Draw)</div>
         <div class="card-header-right">
           <span class="badge badge-blue" id="activeMarketBadge">Pasaran: HK</span>
           <span class="badge badge-purple" id="aiCycleBadge">Siklus 0/5</span>
@@ -1021,40 +1059,60 @@
           </div>
         </div>
 
-        <!-- SUB-BAGIAN: REKOMENDASI AI KOP (2-3 DIGIT), AI AS (1-2 DIGIT), BBFS, TARUNG, CB/CJ & BESAR-KECIL / GANJIL-GENAP -->
+        <!-- SUB-BAGIAN: REKOMENDASI AI 2DB (5D), AI KOP (5D), AI AS (5D), BBFS (6 & 7 DIGIT), TARUNG, CB/CJ & BESAR-KECIL / GANJIL-GENAP -->
         <div class="sub-rec-box" id="bbfsTarungColokBox">
-          <div class="sub-rec-title">🎯 Rekomendasi AI KOP (2–3D), AI AS (1–2D), BBFS, Tarung, CB/CJ & Besar-Kecil / Ganjil-Genap (10 Draw)</div>
+          <div class="sub-rec-title">🎯 Rekomendasi AI 2DB (5D), AI KOP (5D), AI AS (5D), BBFS 6&7D, Tarung & CB/CJ</div>
           <div class="empty-msg" id="subRecEmptyMsg">Data result 10 putaran belum tersedia untuk menghitung rekomendasi lanjutan.</div>
           <div class="rec-metric-grid" id="subRecGrid" style="display: none;">
             <div class="rec-metric-card">
-              <div class="rec-metric-label">Rekomendasi AI KOP (2–3 Digit)</div>
-              <div class="rec-metric-val" id="recKop3Text">-</div>
-              <div class="rec-metric-sub" id="recKop2Text">Inti 2 Digit: -</div>
+              <div class="rec-metric-label">Rekomendasi AI 2DB (5 Digit)</div>
+              <div class="rec-metric-val" id="recAi2db5Text">-</div>
+              <div class="rec-metric-sub" id="recAi2dbSplitText">Utama (2D): - • Cadangan (3D): -</div>
               <div class="btn-row">
-                <button type="button" class="btn-emerald btn-sm" id="applyKop3Btn">Pakai KOP (3D)</button>
-                <button type="button" class="btn-blue btn-sm" id="applyKop2Btn">Pakai KOP (2D)</button>
+                <button type="button" class="btn-emerald btn-sm" id="applyAi2dbMainBtn">Utama (2D)</button>
+                <button type="button" class="btn-blue btn-sm" id="applyAi2dbBackupBtn">Cadangan (3D)</button>
+                <button type="button" class="btn-purple btn-sm" id="applyAi2dbAll5Btn">Semua 5D</button>
+                <button type="button" class="btn-outline btn-sm" id="copyAi2dbBtn">Salin</button>
+              </div>
+            </div>
+
+            <div class="rec-metric-card">
+              <div class="rec-metric-label">Rekomendasi AI KOP (5 Digit)</div>
+              <div class="rec-metric-val" id="recKop5Text">-</div>
+              <div class="rec-metric-sub" id="recKopSplitText">Utama (2D): - • Cadangan (3D): -</div>
+              <div class="btn-row">
+                <button type="button" class="btn-emerald btn-sm" id="applyKopMainBtn">Utama (2D)</button>
+                <button type="button" class="btn-blue btn-sm" id="applyKopBackupBtn">Cadangan (3D)</button>
+                <button type="button" class="btn-purple btn-sm" id="applyKopAll5Btn">Semua 5D</button>
                 <button type="button" class="btn-outline btn-sm" id="copyKopBtn">Salin</button>
               </div>
             </div>
 
             <div class="rec-metric-card">
-              <div class="rec-metric-label">Rekomendasi AI AS (1–2 Digit)</div>
-              <div class="rec-metric-val" id="recAs2Text">-</div>
-              <div class="rec-metric-sub" id="recAs1Text">Utama 1 Digit: -</div>
+              <div class="rec-metric-label">Rekomendasi AI AS (5 Digit)</div>
+              <div class="rec-metric-val" id="recAs5Text">-</div>
+              <div class="rec-metric-sub" id="recAsSplitText">Utama (2D): - • Cadangan (3D): -</div>
               <div class="btn-row">
-                <button type="button" class="btn-emerald btn-sm" id="applyAs2Btn">Pakai AS (2D)</button>
-                <button type="button" class="btn-blue btn-sm" id="applyAs1Btn">Pakai AS (1D)</button>
+                <button type="button" class="btn-emerald btn-sm" id="applyAsMainBtn">Utama (2D)</button>
+                <button type="button" class="btn-blue btn-sm" id="applyAsBackupBtn">Cadangan (3D)</button>
+                <button type="button" class="btn-purple btn-sm" id="applyAsAll5Btn">Semua 5D</button>
                 <button type="button" class="btn-outline btn-sm" id="copyAsBtn">Salin</button>
               </div>
             </div>
 
             <div class="rec-metric-card">
-              <div class="rec-metric-label">Rekomendasi BBFS (7 Digit & 6 Digit)</div>
+              <div class="rec-metric-label">Rekomendasi BBFS (6 Digit & 7 Digit)</div>
               <div class="rec-metric-val" id="recBbfs7Text">-</div>
               <div class="rec-metric-sub" id="recBbfs6Text">6 Digit: -</div>
-              <div class="btn-row">
-                <button type="button" class="btn-emerald btn-sm" id="applyBbfs7Btn">Pakai 7D ke AI Wajib</button>
-                <button type="button" class="btn-outline btn-sm" id="copyBbfs7Btn">Salin BBFS</button>
+              <div class="bbfs-target-row">
+                <select id="bbfsVariantSelect" title="Pilih jenis BBFS">
+                  <option value="7">BBFS 7 Digit</option>
+                  <option value="6">BBFS 6 Digit</option>
+                </select>
+                <button type="button" class="btn-emerald btn-sm" id="applyBbfsTo2dbBtn">→ AI 2DB</button>
+                <button type="button" class="btn-blue btn-sm" id="applyBbfsToKopBtn">→ KOP</button>
+                <button type="button" class="btn-purple btn-sm" id="applyBbfsToAsBtn">→ AS</button>
+                <button type="button" class="btn-outline btn-sm" id="copyBbfsBtn">Salin</button>
               </div>
             </div>
 
@@ -1104,7 +1162,7 @@
 
       <div class="grid-2">
         <div>
-          <label for="aiWajibInput">Angka Ikut / AI Wajib (min. 1 digit)</label>
+          <label for="aiWajibInput">Angka Ikut / AI 2DB Wajib (min. 1 digit)</label>
           <input type="text" id="aiWajibInput" placeholder="Contoh: 147" oninput="processAll()" />
         </div>
         <div>
@@ -1140,6 +1198,9 @@
 
       <div style="margin-top: 10px;">
         <label>Filter Pola Cepat (klik untuk aktif/nonaktif)</label>
+        <div class="filter-rule-notice" id="filterRuleNotice">
+          Mode Filter: Master Utama (00–99) — 4 Filter Aktif (Besar, Kecil, Ganjil, Genap)
+        </div>
         <div class="chip-group">
           <button type="button" class="chip" data-filter="noTwin" onclick="toggleChip(this)">Buang Twin 2D</button>
           <button type="button" class="chip" data-filter="onlyTwin" onclick="toggleChip(this)">Khusus Twin 2D</button>
@@ -1209,15 +1270,13 @@
   <div id="toast" class="toast">Tersalin ke clipboard!</div>
 
   <script>
-    const STORAGE_KEY = "trisula_racik_master_2db_v2";
-    const LEGACY_STORAGE_KEY = "trisula_racik_master_2db_v1";
-    const ACTIVE_KEY = "trisula_racik_active_master_v2";
+    const STORAGE_KEY = "trisula_racik_master_2db_v3";
+    const ACTIVE_KEY = "trisula_racik_active_master_v3";
     const DB_HIDDEN_KEY = "trisula_racik_db_hidden_v1";
     const AI_HIDDEN_KEY = "trisula_racik_ai_hidden_v1";
     const RESULTS_BY_MARKET_KEY = "trisula_racik_results_by_market_v1";
     const ACTIVE_MARKET_KEY = "trisula_racik_active_market_v1";
     const LEGACY_RESULTS_KEY = "trisula_racik_results_10d_v1";
-    const EXTRA_AB_LINES = "44*47*74*77";
 
     const MARKETS = [
       "HK", "SID", "SGP",
@@ -1225,16 +1284,33 @@
       "MC13", "MC16", "MC19", "MC22", "MC23", "MC00"
     ];
 
+    function buildRange2D(start, end) {
+      const arr = [];
+      for (let i = start; i <= end; i++) {
+        arr.push(String(i).padStart(2, "0"));
+      }
+      return arr.join("*");
+    }
+
+    const MASTER_UTAMA_LINES = buildRange2D(0, 99);
+    const MASTER_A_BESAR_LINES = buildRange2D(50, 99);
+    const MASTER_B_KECIL_LINES = buildRange2D(0, 49);
+
     const DEFAULT_MASTERS = [
       {
+        id: "master-utama",
+        name: "Master Utama (00–99)",
+        lines: MASTER_UTAMA_LINES
+      },
+      {
         id: "master-a",
-        name: "Master A",
-        lines: "12*15*21*26*29*51*56*59*62*65*92*95*00*02*03*04*05*07*08*20*23*28*30*32*35*40*50*53*58*70*80*82*85*13*18*31*36*39*63*68*81*86*89*93*98"
+        name: "Master A (Besar 50–99)",
+        lines: MASTER_A_BESAR_LINES
       },
       {
         id: "master-b",
-        name: "Master B",
-        lines: "11*14*16*17*19*22*24*25*27*41*42*45*46*49*52*54*55*57*61*64*66*67*69*71*72*75*76*79*91*94*96*97*99*33*34*37*38*43*48*73*78*83*84*87*88"
+        name: "Master B (Kecil 00–49)",
+        lines: MASTER_B_KECIL_LINES
       }
     ];
 
@@ -1280,10 +1356,44 @@
     let activeMarket = "HK";
     let marketResultsStore = {};
     let masters = [];
-    let selectedMasterId = "master-ab";
+    let selectedMasterId = "master-utama";
     let applyMode = "replace";
     let isBB = false;
     const activeChips = new Set();
+
+    function isRestrictedMasterAB(masterId) {
+      return masterId === "master-a" || masterId === "master-b";
+    }
+
+    function syncFilterCapabilitiesByMaster() {
+      const restricted = isRestrictedMasterAB(selectedMasterId);
+      const besarChip = document.querySelector('.chip[data-filter="besar"]');
+      const kecilChip = document.querySelector('.chip[data-filter="kecil"]');
+      const noticeEl = document.getElementById("filterRuleNotice");
+
+      if (restricted) {
+        activeChips.delete("besar");
+        activeChips.delete("kecil");
+        if (besarChip) {
+          besarChip.classList.remove("active");
+          besarChip.disabled = true;
+        }
+        if (kecilChip) {
+          kecilChip.classList.remove("active");
+          kecilChip.disabled = true;
+        }
+        if (noticeEl) {
+          const label = selectedMasterId === "master-a" ? "Master A (Besar)" : "Master B (Kecil)";
+          noticeEl.textContent = `Mode Filter: ${label} — Hanya filter Ganjil atau Genap yang aktif (Besar/Kecil dikunci).`;
+        }
+      } else {
+        if (besarChip) besarChip.disabled = false;
+        if (kecilChip) kecilChip.disabled = false;
+        if (noticeEl) {
+          noticeEl.textContent = "Mode Filter: Master Utama (00–99) — 4 Filter Aktif (Besar, Kecil, Ganjil, Genap).";
+        }
+      }
+    }
 
     function applyMasterPanelState() {
       const bodyEl = document.getElementById("masterCollapsibleBody");
@@ -1460,7 +1570,6 @@
       showToast(`Contoh 10 draw dimuat & disimpan ke ${activeMarket}!`);
     }
 
-    // Mengosongkan kolom input/catatan tanpa menghapus data 10 putaran tersimpan di pasaran
     function clearNotesInput() {
       document.getElementById("resultHistoryInput").value = "";
       document.getElementById("quickNextResultInput").value = "";
@@ -1534,6 +1643,11 @@
     }
 
     function setExclusiveFilterChip(targetKey) {
+      if (isRestrictedMasterAB(selectedMasterId) && (targetKey === "besar" || targetKey === "kecil")) {
+        showToast("Filter Besar/Kecil terkunci pada Master A & B (pilih Master Utama 00–99)");
+        return;
+      }
+
       const conflicts = {
         noTwin: "onlyTwin", onlyTwin: "noTwin",
         ekorGanjil: "ekorGenap", ekorGenap: "ekorGanjil",
@@ -1634,48 +1748,85 @@
         return a.localeCompare(b);
       });
 
+      // AI 2DB 5 Digit (2 Utama + 3 Cadangan)
+      const ai2dbTop5 = rankedDigits.slice(0, 5);
+      const ai2dbMain2 = ai2dbTop5.slice(0, 2).join("");
+      const ai2dbBackup3 = ai2dbTop5.slice(2, 5).join("");
+      const ai2dbAll5 = ai2dbTop5.join("");
+
+      document.getElementById("recAi2db5Text").textContent = `5D: ${ai2dbMain2} (Utama) | ${ai2dbBackup3} (Cad)`;
+      document.getElementById("recAi2dbSplitText").textContent =
+        `Utama 2D: ${ai2dbMain2} • Cadangan 3D: ${ai2dbBackup3} • Total 5D: ${ai2dbAll5}`;
+      document.getElementById("applyAi2dbMainBtn").onclick = () => applyDigitsToInput("aiWajibInput", ai2dbMain2, "AI 2DB Utama (2 Digit)");
+      document.getElementById("applyAi2dbBackupBtn").onclick = () => applyDigitsToInput("aiWajibInput", ai2dbBackup3, "AI 2DB Cadangan (3 Digit)");
+      document.getElementById("applyAi2dbAll5Btn").onclick = () => applyDigitsToInput("aiWajibInput", ai2dbAll5, "AI 2DB Lengkap (5 Digit)");
+      document.getElementById("copyAi2dbBtn").onclick = () =>
+        writeToClipboard(`AI 2DB ${activeMarket} (5D): Utama=${ai2dbMain2} | Cadangan=${ai2dbBackup3}`, () => showToast("AI 2DB 5D tersalin!"), () => showToast("Gagal menyalin."));
+
       const posRecords = window10.map(tok => ({
         kop: tok.length >= 3 ? tok[tok.length - 3] : null,
         as: tok.length >= 4 ? tok[tok.length - 4] : null
       }));
 
+      // AI KOP 5 Digit (Utama 2 Digit + Cadangan 3 Digit)
       const kopResult = rankDigitsByPosition(posRecords, "kop", compositeScores);
-      const kop3 = kopResult.ranked.slice(0, 3).map(x => x.digit).join("");
-      const kop2 = kopResult.ranked.slice(0, 2).map(x => x.digit).join("");
-      const kopSummaryStr = kopResult.validCount > 0
-        ? kopResult.ranked.slice(0, 3).map(x => `${x.digit}(${x.freq}×)`).join(" ")
-        : "Cadangan 10 draw";
+      const kopTop5 = kopResult.ranked.slice(0, 5).map(x => x.digit);
+      const kopMain2 = kopTop5.slice(0, 2).join("");
+      const kopBackup3 = kopTop5.slice(2, 5).join("");
+      const kopAll5 = kopTop5.join("");
 
-      document.getElementById("recKop3Text").textContent = `AI KOP (3D): ${kop3}`;
-      document.getElementById("recKop2Text").textContent = `Inti 2D: ${kop2} • ${kopSummaryStr} (${kopResult.validCount}/${kopResult.totalCount} data KOP)`;
-      document.getElementById("applyKop3Btn").onclick = () => applyDigitsToInput("kopInput", kop3, "AI KOP 3 Digit");
-      document.getElementById("applyKop2Btn").onclick = () => applyDigitsToInput("kopInput", kop2, "AI KOP 2 Digit");
+      document.getElementById("recKop5Text").textContent = `5D: ${kopMain2} (Utama) | ${kopBackup3} (Cad)`;
+      document.getElementById("recKopSplitText").textContent =
+        `Utama 2D: ${kopMain2} • Cadangan 3D: ${kopBackup3} • Total 5D: ${kopAll5} (${kopResult.validCount}/${kopResult.totalCount} data)`;
+      document.getElementById("applyKopMainBtn").onclick = () => applyDigitsToInput("kopInput", kopMain2, "AI KOP Utama (2 Digit)");
+      document.getElementById("applyKopBackupBtn").onclick = () => applyDigitsToInput("kopInput", kopBackup3, "AI KOP Cadangan (3 Digit)");
+      document.getElementById("applyKopAll5Btn").onclick = () => applyDigitsToInput("kopInput", kopAll5, "AI KOP Lengkap (5 Digit)");
       document.getElementById("copyKopBtn").onclick = () =>
-        writeToClipboard(`AI KOP ${activeMarket}: 3D=${kop3} | 2D=${kop2}`, () => showToast("AI KOP tersalin!"), () => showToast("Gagal menyalin."));
+        writeToClipboard(`AI KOP ${activeMarket} (5D): Utama=${kopMain2} | Cadangan=${kopBackup3}`, () => showToast("AI KOP 5D tersalin!"), () => showToast("Gagal menyalin."));
 
+      // AI AS 5 Digit (Utama 2 Digit + Cadangan 3 Digit)
       const asResult = rankDigitsByPosition(posRecords, "as", compositeScores);
-      const as2 = asResult.ranked.slice(0, 2).map(x => x.digit).join("");
-      const as1 = asResult.ranked.slice(0, 1).map(x => x.digit).join("");
-      const asSummaryStr = asResult.validCount > 0
-        ? asResult.ranked.slice(0, 2).map(x => `${x.digit}(${x.freq}×)`).join(" ")
-        : "Cadangan 10 draw";
+      const asTop5 = asResult.ranked.slice(0, 5).map(x => x.digit);
+      const asMain2 = asTop5.slice(0, 2).join("");
+      const asBackup3 = asTop5.slice(2, 5).join("");
+      const asAll5 = asTop5.join("");
 
-      document.getElementById("recAs2Text").textContent = `AI AS (2D): ${as2}`;
-      document.getElementById("recAs1Text").textContent = `Utama 1D: ${as1} • ${asSummaryStr} (${asResult.validCount}/${asResult.totalCount} data AS)`;
-      document.getElementById("applyAs2Btn").onclick = () => applyDigitsToInput("asInput", as2, "AI AS 2 Digit");
-      document.getElementById("applyAs1Btn").onclick = () => applyDigitsToInput("asInput", as1, "AI AS 1 Digit");
+      document.getElementById("recAs5Text").textContent = `5D: ${asMain2} (Utama) | ${asBackup3} (Cad)`;
+      document.getElementById("recAsSplitText").textContent =
+        `Utama 2D: ${asMain2} • Cadangan 3D: ${asBackup3} • Total 5D: ${asAll5} (${asResult.validCount}/${asResult.totalCount} data)`;
+      document.getElementById("applyAsMainBtn").onclick = () => applyDigitsToInput("asInput", asMain2, "AI AS Utama (2 Digit)");
+      document.getElementById("applyAsBackupBtn").onclick = () => applyDigitsToInput("asInput", asBackup3, "AI AS Cadangan (3 Digit)");
+      document.getElementById("applyAsAll5Btn").onclick = () => applyDigitsToInput("asInput", asAll5, "AI AS Lengkap (5 Digit)");
       document.getElementById("copyAsBtn").onclick = () =>
-        writeToClipboard(`AI AS ${activeMarket}: 2D=${as2} | 1D=${as1}`, () => showToast("AI AS tersalin!"), () => showToast("Gagal menyalin."));
+        writeToClipboard(`AI AS ${activeMarket} (5D): Utama=${asMain2} | Cadangan=${asBackup3}`, () => showToast("AI AS 5D tersalin!"), () => showToast("Gagal menyalin."));
 
+      // BBFS 6 Digit & 7 Digit -> Penerapan ke AI 2DB, KOP, dan AS
       const bbfs7 = rankedDigits.slice(0, 7).sort().join("");
       const bbfs6 = rankedDigits.slice(0, 6).sort().join("");
 
-      document.getElementById("recBbfs7Text").textContent = `BBFS 7D: ${bbfs7}`;
-      document.getElementById("recBbfs6Text").textContent = `BBFS 6D: ${bbfs6} (berbasis ${n} draw)`;
-      document.getElementById("applyBbfs7Btn").onclick = () => applyAiToWajib(bbfs7);
-      document.getElementById("copyBbfs7Btn").onclick = () =>
-        writeToClipboard(`BBFS 7D: ${bbfs7} | BBFS 6D: ${bbfs6}`, () => showToast("BBFS tersalin!"), () => showToast("Gagal menyalin."));
+      const getSelectedBbfs = () => {
+        const mode = document.getElementById("bbfsVariantSelect")?.value || "7";
+        return mode === "6" ? { digits: bbfs6, label: "BBFS 6 Digit" } : { digits: bbfs7, label: "BBFS 7 Digit" };
+      };
 
+      document.getElementById("recBbfs7Text").textContent = `BBFS 7D: ${bbfs7}`;
+      document.getElementById("recBbfs6Text").textContent = `BBFS 6D: ${bbfs6} (pilih target: AI 2DB / KOP / AS)`;
+      document.getElementById("applyBbfsTo2dbBtn").onclick = () => {
+        const sel = getSelectedBbfs();
+        applyDigitsToInput("aiWajibInput", sel.digits, `${sel.label} ke AI 2DB`);
+      };
+      document.getElementById("applyBbfsToKopBtn").onclick = () => {
+        const sel = getSelectedBbfs();
+        applyDigitsToInput("kopInput", sel.digits, `${sel.label} ke KOP`);
+      };
+      document.getElementById("applyBbfsToAsBtn").onclick = () => {
+        const sel = getSelectedBbfs();
+        applyDigitsToInput("asInput", sel.digits, `${sel.label} ke AS`);
+      };
+      document.getElementById("copyBbfsBtn").onclick = () =>
+        writeToClipboard(`BBFS 7D: ${bbfs7} | BBFS 6D: ${bbfs6}`, () => showToast("BBFS 6D & 7D tersalin!"), () => showToast("Gagal menyalin."));
+
+      // Angka Tarung
       const topKepala = Object.entries(kepalaFreqMap)
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
         .slice(0, 4)
@@ -1692,6 +1843,7 @@
       document.getElementById("copyTarungBtn").onclick = () =>
         writeToClipboard(`Tarung ${activeMarket}: ${tarungDisplay}`, () => showToast("Angka Tarung tersalin!"), () => showToast("Gagal menyalin."));
 
+      // CB & CJ
       const cbTop2 = rankedDigits.slice(0, 2);
       const bestK = Object.entries(kepalaFreqMap).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
       const bestE = Object.entries(ekorFreqMap).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
@@ -1703,6 +1855,7 @@
       document.getElementById("copyCjBtn").onclick = () =>
         writeToClipboard(`Colok Jitu ${activeMarket}: Kepala ${bestK[0]}, Ekor ${bestE[0]}`, () => showToast("Colok Jitu tersalin!"), () => showToast("Gagal menyalin."));
 
+      // Rekomendasi Besar/Kecil & Ganjil/Genap
       let besarCount = 0;
       let kecilCount = 0;
       let oddDigitsCount = 0;
@@ -1741,6 +1894,10 @@
         `Besar ${besarCount}/${n} vs Kecil ${kecilCount}/${n} • Ganjil ${oddDigitsCount}/${n * 2} vs Genap ${evenDigitsCount}/${n * 2} (${parityRec.ekorText})`;
 
       document.getElementById("applySizeRecBtn").onclick = () => {
+        if (isRestrictedMasterAB(selectedMasterId)) {
+          showToast("Master A/B aktif: filter Besar/Kecil dikunci (pilih Master Utama 00–99)");
+          return;
+        }
         setExclusiveFilterChip(sizeRec.chip);
         processAll();
         showToast(`Filter ${sizeRec.label} diaktifkan!`);
@@ -1877,7 +2034,7 @@
               <div class="ai-meta-line">5 Draw Akhir: ${item.last5Hits}/${item.last5Total} • Ganda: ${item.doubleHits}× • Bobot: ${item.digitWeightScore} • ${escapeHtml(missText)}</div>
             </div>
             <div class="ai-rank-actions">
-              <button type="button" class="btn-emerald btn-sm" onclick="applyAiToWajib('${escapeAttr(item.code)}')">Pakai ke AI Wajib</button>
+              <button type="button" class="btn-emerald btn-sm" onclick="applyAiToWajib('${escapeAttr(item.code)}')">Pakai ke AI 2DB</button>
               <button type="button" class="btn-outline btn-sm" onclick="copySingleAiCode('${escapeAttr(item.code)}')">Salin</button>
             </div>
           </div>
@@ -1888,7 +2045,7 @@
     function applyAiToWajib(code) {
       document.getElementById("aiWajibInput").value = code;
       processAll();
-      showToast(`AI/Set ${code} diterapkan ke Angka Ikut / AI Wajib!`);
+      showToast(`AI/Set ${code} diterapkan ke AI 2DB Wajib!`);
     }
 
     function copySingleAiCode(code) {
@@ -1908,7 +2065,7 @@
     function loadMastersFromStorage() {
       try {
         isMasterPanelHidden = localStorage.getItem(DB_HIDDEN_KEY) === "1";
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           masters = Array.isArray(parsed) && parsed.length > 0 ? parsed : JSON.parse(JSON.stringify(DEFAULT_MASTERS));
@@ -1917,13 +2074,15 @@
           saveMastersToStorage();
         }
         const savedActive = localStorage.getItem(ACTIVE_KEY);
-        selectedMasterId = (savedActive && (savedActive === "master-ab" || masters.some(m => m.id === savedActive)))
+        selectedMasterId = (savedActive && masters.some(m => m.id === savedActive))
           ? savedActive
-          : "master-ab";
+          : "master-utama";
       } catch (e) {
         masters = JSON.parse(JSON.stringify(DEFAULT_MASTERS));
+        selectedMasterId = "master-utama";
       }
       applyMasterPanelState();
+      syncFilterCapabilitiesByMaster();
       renderMasterList();
     }
 
@@ -1934,20 +2093,13 @@
       } catch (e) {}
     }
 
-    function getCombinedABLines() {
-      const mA = masters.find(m => m.id === "master-a") || DEFAULT_MASTERS[0];
-      const mB = masters.find(m => m.id === "master-b") || DEFAULT_MASTERS[1];
-      const parsed = parseLines2DAnd3D(`${mA.lines}*${mB.lines}*${EXTRA_AB_LINES}`);
-      return [...parsed.lines2D, ...parsed.lines3D].join("*");
-    }
-
     function updateComboInfo() {
-      const comboStr = getCombinedABLines();
-      const p = parseLines2DAnd3D(comboStr);
+      const mUtama = masters.find(m => m.id === "master-utama") || DEFAULT_MASTERS[0];
+      const p = parseLines2DAnd3D(mUtama.lines);
       const total = p.lines2D.length + p.lines3D.length;
       const el = document.getElementById("comboInfoText");
       if (el) {
-        el.textContent = `Master A & B (+44*47*74*77): ${total} Line (${p.lines2D.length}×2D • ${p.lines3D.length}×3D)`;
+        el.textContent = `Master Utama (00–99): ${total} Line (${p.lines2D.length}×2D • A: Besar 50–99 • B: Kecil 00–49)`;
       }
     }
 
@@ -1987,23 +2139,8 @@
       }).join("");
     }
 
-    function useMasterAB() {
-      const combined = getCombinedABLines();
-      if (!combined) return showToast("Master A & B kosong!");
-      selectedMasterId = "master-ab";
-      saveMastersToStorage();
-      renderMasterList();
-
-      const inputEl = document.getElementById("rawInput");
-      if (applyMode === "append" && inputEl.value.trim()) {
-        const merged = parseLines2DAnd3D(inputEl.value + "*" + combined);
-        inputEl.value = [...merged.lines2D, ...merged.lines3D].join("*");
-        showToast("Master A & B (+44*47*74*77) digabungkan!");
-      } else {
-        inputEl.value = combined;
-        showToast("Master A & B (+44*47*74*77) dimuat!");
-      }
-      processAll();
+    function useMasterUtama() {
+      useMasterPreset("master-utama");
     }
 
     function useMasterPreset(id) {
@@ -2011,6 +2148,7 @@
       if (!preset) return;
       selectedMasterId = id;
       saveMastersToStorage();
+      syncFilterCapabilitiesByMaster();
       renderMasterList();
 
       const inputEl = document.getElementById("rawInput");
@@ -2025,11 +2163,21 @@
       processAll();
     }
 
+    function handleManualRawInput() {
+      if (isRestrictedMasterAB(selectedMasterId)) {
+        selectedMasterId = "master-utama";
+        syncFilterCapabilitiesByMaster();
+        renderMasterList();
+      }
+      processAll();
+    }
+
     function editMasterToInput(id) {
       const preset = masters.find(m => m.id === id);
       if (!preset) return;
       selectedMasterId = id;
       saveMastersToStorage();
+      syncFilterCapabilitiesByMaster();
       renderMasterList();
       document.getElementById("rawInput").value = preset.lines;
       document.getElementById("newMasterName").value = preset.name;
@@ -2067,6 +2215,7 @@
       }
 
       saveMastersToStorage();
+      syncFilterCapabilitiesByMaster();
       renderMasterList();
       nameInput.value = "";
       linesInput.value = "";
@@ -2077,16 +2226,18 @@
       masters = masters.filter(m => m.id !== id);
       if (selectedMasterId === id) selectedMasterId = masters[0].id;
       saveMastersToStorage();
+      syncFilterCapabilitiesByMaster();
       renderMasterList();
       showToast("Preset dihapus");
     }
 
     function restoreDefaultMasters() {
       masters = JSON.parse(JSON.stringify(DEFAULT_MASTERS));
-      selectedMasterId = "master-ab";
+      selectedMasterId = "master-utama";
       saveMastersToStorage();
+      syncFilterCapabilitiesByMaster();
       renderMasterList();
-      showToast("Master A & B bawaan dipulihkan!");
+      showToast("Master Utama (00–99), Master A (Besar), & Master B (Kecil) dipulihkan!");
     }
 
     function escapeHtml(str) {
@@ -2331,8 +2482,10 @@
       if (activeChips.has("ekorGenap") && parseInt(e, 10) % 2 !== 0) return false;
       if (activeChips.has("kepalaGanjil") && parseInt(k, 10) % 2 === 0) return false;
       if (activeChips.has("kepalaGenap") && parseInt(k, 10) % 2 !== 0) return false;
-      if (activeChips.has("besar") && num2D < 50) return false;
-      if (activeChips.has("kecil") && num2D >= 50) return false;
+      if (!isRestrictedMasterAB(selectedMasterId)) {
+        if (activeChips.has("besar") && num2D < 50) return false;
+        if (activeChips.has("kecil") && num2D >= 50) return false;
+      }
 
       return true;
     }
@@ -2371,6 +2524,7 @@
     }
 
     function toggleChip(el) {
+      if (el.disabled) return;
       const key = el.getAttribute("data-filter");
       if (activeChips.has(key)) {
         activeChips.delete(key);
@@ -2389,6 +2543,11 @@
 
     function clearInput(id) {
       document.getElementById(id).value = "";
+      if (id === "rawInput") {
+        selectedMasterId = "master-utama";
+        syncFilterCapabilitiesByMaster();
+        renderMasterList();
+      }
       processAll();
     }
 
@@ -2399,10 +2558,14 @@
       document.getElementById("jumlahMode").value = "keep";
       activeChips.clear();
       document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      syncFilterCapabilitiesByMaster();
       processAll();
     }
 
     function loadSample() {
+      selectedMasterId = "master-utama";
+      syncFilterCapabilitiesByMaster();
+      renderMasterList();
       document.getElementById("rawInput").value = "11*14*16*17*19*52*63*74*85";
       document.getElementById("kopInput").value = "23";
       document.getElementById("asInput").value = "4";
@@ -2412,6 +2575,9 @@
     }
 
     function loadSample3D() {
+      selectedMasterId = "master-utama";
+      syncFilterCapabilitiesByMaster();
+      renderMasterList();
       document.getElementById("rawInput").value = "211*214*252*263*274";
       document.getElementById("kopInput").value = "";
       document.getElementById("asInput").value = "4";
@@ -2424,10 +2590,12 @@
       document.getElementById("rawInput").value = "";
       document.getElementById("kopInput").value = "";
       document.getElementById("asInput").value = "";
+      selectedMasterId = "master-utama";
       isBB = false;
       const btn = document.getElementById("bbToggleBtn");
       btn.textContent = "BB: OFF";
       btn.classList.remove("active");
+      renderMasterList();
       resetFilters();
       showToast("Semua kolom direset");
     }
